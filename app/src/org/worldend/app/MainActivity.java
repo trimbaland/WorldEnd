@@ -68,6 +68,8 @@ public final class MainActivity extends Activity {
     boolean torchOn, torchLow = true;
     /** True while something is running that turning the phone sideways must not stop. */
     boolean busy;
+    /** True while a tool has covered its own page, such as a running signal. Back returns to the page first. */
+    boolean covered;
     private TextView torchButton;
     private String query = "";
     private boolean visible;
@@ -163,6 +165,7 @@ public final class MainActivity extends Activity {
     }
 
     void back() {
+        if (covered) { refresh(); return; }
         if (trail.size() <= 1) { finish(); return; }
         scrolls.remove(at());
         trail.remove(trail.size() - 1);
@@ -173,13 +176,23 @@ public final class MainActivity extends Activity {
     @Override public void onBackPressed() { back(); }
 
     private void remember() { scrolls.put(at(), scroll.getScrollY()); }
+    /** Clears the page for something large and running. */
+    void cover(boolean whole) {
+        leave();
+        page.removeAllViews();
+        scroll.scrollTo(0, 0);
+        busy = covered = true;
+        stayAwake();
+        if (whole) { bar.setVisibility(View.GONE); page.getLayoutParams().width = -1; }
+    }
+
     void refresh() { remember(); show(true); }
 
     void leave() {
         main.removeCallbacks(minute);
         Runnable r = onLeave;
         onLeave = null;
-        busy = false;
+        busy = covered = false;
         if (r != null) r.run();
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         brightness(-1);
@@ -222,6 +235,7 @@ public final class MainActivity extends Activity {
 
     private void nav() {
         bar.removeAllViews();
+        bar.setVisibility(View.VISIBLE);
         String here = trail.size() > 1 ? trail.get(1) : "home";
         if (here.startsWith("g:")) here = "guides"; else if (here.contains(":")) here = "tools";
         String[][] tabs = {{"home", "Now"}, {"guides", "Guides"}, {"tools", "Tools"}, {"plan", "My plan"}};

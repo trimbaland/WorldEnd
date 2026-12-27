@@ -130,16 +130,13 @@ final class ToolScreens {
 
     /** Runs a signal on an almost black, fully dimmed screen. */
     private void send(int[] units, int ms, long rest, boolean light, boolean sound, String what) {
-        a.leave();
-        a.page.removeAllViews();
+        a.cover(false);
         TextView stop = ui.button("Stop", new Go() { void go() { a.refresh(); } });
         stop.setMinHeight(ui.px(180));
         a.add(ui.title(what));
         a.add(ui.para("The screen is dimmed to save battery. Keep this page open: leaving it or locking the phone stops the signal."));
         a.add(ui.gap(16));
         a.add(stop);
-        a.busy = true;
-        a.stayAwake();
         a.brightness(0.01f);
         a.onLeave = new Runnable() { public void run() { a.signal.stop(); } };
         a.signal.play(units, ms, rest, light, sound);
@@ -186,14 +183,12 @@ final class ToolScreens {
         final Go show = new Go() { void go() {
             signText = e.getText().toString().trim();
             if (signText.length() == 0) return;
-            a.leave();
-            a.page.removeAllViews();
-            a.stayAwake();
+            a.cover(true);
             a.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
             a.onLeave = new Runnable() { public void run() { a.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED); } };
             final TextView t = new TextView(a) {
                 @Override protected void onMeasure(int w, int h) {
-                    int width = View.MeasureSpec.getSize(w), height = a.page.getRootView().getHeight() - ui.px(150);
+                    int width = View.MeasureSpec.getSize(w), height = a.page.getRootView().getHeight() - ui.px(100);
                     float hi = height, lo = ui.px(24);
                     int free = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
                     String[] words = getText().toString().split("\\s+");
@@ -249,7 +244,8 @@ final class ToolScreens {
         final TextView hint = ui.para("");
         hint.setGravity(Gravity.CENTER);
         a.add(hint);
-        if (to != null && here != null) a.add(ui.para(to.optString("n") + " is " + Calc.distance(Calc.metres(here[0], here[1], to.optDouble("lat"), to.optDouble("lon")))
+        if (to != null && here != null) a.add(ui.para(Calc.metres(here[0], here[1], to.optDouble("lat"), to.optDouble("lon")) < 20 ? "You are already at " + to.optString("n") + ". " + fixAge()
+                : to.optString("n") + " is " + Calc.distance(Calc.metres(here[0], here[1], to.optDouble("lat"), to.optDouble("lon")))
                 + " away, to the " + Calc.compassPoint(want) + " (" + Math.round(want) + "°). " + fixAge()));
         if (here != null) {
             double[] s = Calc.sunPos(System.currentTimeMillis(), here[0], here[1]);
@@ -304,7 +300,7 @@ final class ToolScreens {
 
     private String fixAge() {
         String[] p = a.get("here").split(",");
-        return p.length < 3 ? "Using Madrid as your position. Get a fix first." : "From your position " + Calc.span(System.currentTimeMillis() - Long.parseLong(p[2])) + " ago.";
+        return p.length < 3 ? "Using Madrid as your position. Get a fix first." : "From your position " + ago(Long.parseLong(p[2])) + ".";
     }
 
     private void position() {
@@ -316,7 +312,7 @@ final class ToolScreens {
             c.setTextIsSelectable(true);
             a.add(c);
             a.add(ui.para(Calc.dms(la, 'N', 'S') + "\n" + Calc.dms(lo, 'E', 'W')));
-            a.add(ui.note("Good to " + p[3] + " m" + (p[4].equals("x") ? "" : ". Height about " + p[4] + " m") + ". " + Calc.span(System.currentTimeMillis() - Long.parseLong(p[2])) + " ago."));
+            a.add(ui.note("Good to " + p[3] + " m" + (p[4].equals("x") ? "" : ". Height about " + p[4] + " m") + ", " + ago(Long.parseLong(p[2])) + "."));
             a.add(ui.note("Read the top line to rescuers, digit by digit."));
         } else a.add(ui.para("Go outside or to a window with a clear view of the sky. The first fix with no internet can take several minutes."));
         final TextView status = ui.para("");
@@ -358,6 +354,8 @@ final class ToolScreens {
             a.refresh();
         } }));
     }
+
+    private static String ago(long t) { long d = System.currentTimeMillis() - t; return d < 60000 ? "just now" : Calc.span(d) + " ago"; }
 
     private boolean locateNow;
 
@@ -428,7 +426,7 @@ final class ToolScreens {
         double[] here = a.here();
         if (here != null) {
             double m = Calc.metres(here[0], here[1], la, lo), b = Calc.bearing(here[0], here[1], la, lo);
-            a.add(ui.para(Calc.distance(m) + " away in a straight line, to the " + Calc.compassPoint(b) + " (" + Math.round(b) + "°). About " + Calc.span((long) (m * 1.3 / 4000 * 3600000)) + " on foot by road."));
+            a.add(ui.para(m < 20 ? "You are here." : Calc.distance(m) + " away in a straight line, to the " + Calc.compassPoint(b) + " (" + Math.round(b) + "°). About " + Calc.span((long) (m * 1.3 / 4000 * 3600000)) + " on foot by road."));
             a.add(ui.note(fixAge()));
         }
         a.add(ui.gap(8));
@@ -486,10 +484,7 @@ final class ToolScreens {
     }
 
     private void beat() {
-        a.leave();
-        a.page.removeAllViews();
-        a.stayAwake();
-        a.busy = true;
+        a.cover(false);
         final TextView n = ui.label("1", 160, ui.strong, true);
         n.setGravity(Gravity.CENTER);
         final TextView say = ui.label("Push", 26, ui.text, true);
@@ -547,11 +542,10 @@ final class ToolScreens {
         final JSONArray l = a.list("log");
         if (l.length() == 0) return;
         a.add(ui.head("Recorded"));
-        long now = System.currentTimeMillis();
         for (int i = l.length() - 1; i >= 0; i--) {
             JSONObject o = l.optJSONObject(i);
             a.add(ui.rule());
-            a.add(ui.row(o.optString("n"), MainActivity.dateTime(o.optLong("t")) + ", " + Calc.span(now - o.optLong("t")) + " ago", null));
+            a.add(ui.row(o.optString("n"), MainActivity.dateTime(o.optLong("t")) + ", " + ago(o.optLong("t")), null));
         }
         a.add(ui.gap(12));
         a.add(a.confirm("Clear the log", new Go() { void go() { a.put("log", null); a.refresh(); } }));
