@@ -30,7 +30,7 @@ def seen(): return '\n'.join(t + '\n' + d for t, d, _, _ in nodes())
 def want(*words):
     s = seen()
     for w in words:
-        if w not in s: shot('FAILED'); print(adb('logcat', '-d', '-t', '200')); sys.exit(f'Expected "{w}" on screen. Saw:\n{s}')
+        if w not in s: shot('FAILED'); print('\n'.join(l for l in adb('logcat', '-d').splitlines() if 'AndroidRuntime' in l or PKG + '/' in l)[-3000:]); sys.exit(f'Expected "{w}" on screen. Saw:\n{s}')
     print('ok ', *words)
 def tap(word, scroll=8):
     for i in range(scroll + 1):
@@ -54,7 +54,7 @@ sh('setprop persist.sys.timezone Europe/Madrid; service call alarm 3 s16 Europe/
 go(); want('World End', 'Someone is hurt', 'Guides', 'My plan'); shot('01-now')
 tap('Someone is hurt'); want('Danger, bleeding, breathing'); shot('02-hurt')
 tap('Heavy bleeding'); want('Press hard, straight on the wound'); shot('03-bleeding')
-sh('input keyevent 4'); time.sleep(.7); want('Danger') ; sh('input keyevent 4'); time.sleep(.7); want('World End')
+sh('input keyevent 4'); time.sleep(.7); want('Heavy bleeding'); sh('input keyevent 4'); time.sleep(.7); want('World End')
 tap('Start counting from today'); want('Day 1'); shot('04-day-one')
 tap('Guides'); want('Start here', 'The first ten minutes'); shot('05-guides')
 tap('Search, such as burn or bleach'); type_in('snake'); want('Poison, fumes, bites and seizures'); shot('06-search')
