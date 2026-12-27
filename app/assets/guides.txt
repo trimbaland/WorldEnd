@@ -1,0 +1,758 @@
+@ start | Start here | The first ten minutes | unsure what happening begin panic
+= Get safe, then get facts, then get water. In that order.
++ Look around. Fire, smoke, gas smell, flooding, or a damaged building means leave now.
++ Check the people near you. Treat heavy bleeding and anyone not breathing first.
++ Find out how far it reaches. Are the neighbours' lights out? Is mobile signal gone? Does a car radio find any station?
++ If taps still run, fill the bath, pots and bottles now. Pumps can stop hours after the power does.
++ Put your phone in airplane mode and battery saver. Turn it on for signal for two minutes each hour.
++ Tell one person where you are and what you plan to do. A text gets through when a call will not.
+! Emergency number across Europe is 112. It can work through any network your phone can reach, even without your own signal.
+> hurt
+> water-find
+> outage
+> verify
+
+@ firstday | Start here | The first day | hours today plan
+= Stay put if home is safe. Most people are better off at home than on the road.
+- Fill every clean container with water while it still flows.
+- Eat fridge food first, then freezer food, then tins and dry food.
+- Collect in one place: torch, radio, cash, medicines, documents, keys, warm clothes, first aid kit.
+- Unplug sensitive electronics. Leave one lamp switched on so you see when power returns.
+- Knock on the doors of people who live alone, are ill, or have small children.
+- Agree a meeting time and place with your household. Write it on paper by the door.
+- Get fuel or cash only if it is close and calm. Queues use up daylight and patience.
+- Before dark, set out lights, a bucket toilet if the water has stopped, and beds in one room if it is cold.
+> food-order
+> toilet
+> stay-go
+
+@ threedays | Start here | Days two and three | 72 hours
+= Settle into a routine. Save energy, water and trust.
+- Give everyone a job. Even children can keep count of water.
+- Count water and food, then work out how many days you have.
+- Treat all water you did not store yourself.
+- Listen to the radio at set times, such as on the hour. Do not leave it on.
+- Wash hands before food and after the toilet. Illness spreads fast when water is short.
+- Meet your neighbours. Share skills and news. Agree who checks on whom.
+- Rest. Sleep in turns if you need someone awake.
+$ rations
+$ battery
+> hygiene
+
+@ twoweeks | Start here | Up to two weeks | fortnight longer
+= Your limits are now water, sanitation, medicines and people getting along.
+- Find a second water source that you can walk to.
+- Bury waste or bag it. Keep it well away from water.
+- Reuse washing water to flush or to clean floors.
+- Cook once a day with others to save fuel.
+- Write a list of medicines that will run out, and when. Ask pharmacies and clinics early.
+- Swap skills before goods. Avoid telling strangers what you have stored.
+- Keep a simple diary. It helps with medicine times, dates and mood.
+> medicines
+> together
+> hygiene
+
+@ longterm | Start here | Longer than that | months growing food rebuild
+= Join up with people. A street or village copes far better than one household.
+- Find who has useful skills: nurses, plumbers, farmers, electricians, radio amateurs, mechanics.
+- Set up fixed times for water, food and news in a public place.
+- Protect the water source first. Keep toilets and animals at least 30 metres away, and downhill.
+- Plant fast crops: radishes in about 4 weeks, salad leaves in 4 to 6, courgettes and beans in about 8. Potatoes take 3 months or more and give the most food for the space.
+- Save seed from open-pollinated plants. Many shop hybrids do not grow true.
+- Keep paper copies of maps, medical notes and instructions. Phones fail in the end.
+- Preserve food by drying and salting. Do not improvise home canning of vegetables, meat or fish, because of botulism.
+> together
+> power
+
+@ outage | Systems down | Internet, phones or AI systems down | cyber attack network shutdown computers
+= Assume it lasts days, not hours. Paper, cash and people still work.
+- Payments: cards and cash machines may stop. Keep small notes. Write down what you owe and are owed.
+- Phones: try a text first. Move to a window or higher ground. Try again early in the morning, when networks are quiet.
+- Phone masts often have only a few hours of battery. Send key messages early.
+- Wi-Fi at home may still link devices in the house, even with no internet.
+- Doors, gates and lifts: do not use lifts. Find the manual release for garage doors and electric gates now.
+- Cars: keep the physical key. Some app-only cars and chargers will not start or charge without a network.
+- Smart home: find the manual control for heating, locks and valves.
+- Fuel pumps need power. Treat what is in your tank as all you have.
+- Do not plug in unknown USB sticks, or follow "repair" instructions from strangers.
+! Systems can come back in pieces and fail again. Refill water, charge everything and get cash each time they return.
+> verify
+> radio
+> power
+
+@ verify | Systems down | Is this message real? | fake deepfake scam voice trust ai rumour
+= Voices, video, texts and websites can all be faked. Check through a second route before you act.
++ Stop. Urgency and secrecy are the usual signs of a trick.
++ Ask for the family code word. No code word, no trust.
++ Ask about something only that person would know, and that was never posted online.
++ Check by another route: a different phone, a radio station, or a walk to their door.
++ For official news, look for two independent sources that agree. A broadcast radio station is harder to fake than a message.
+- Never give codes, passwords or bank details to someone who contacted you.
+- Do not pass on news you have not checked. Say "I heard" or "I saw", and mean it.
+$ people
+> radio
+
+@ outagepower | Systems down | The power is out | blackout electricity dark
+= Check it is not just you, then protect food, water and air.
++ Check your fuse box, then your neighbours' lights.
++ Switch off cookers, irons, heaters and power tools, so nothing starts by itself later.
++ Keep the fridge and freezer shut.
++ Fill containers with water while it still flows.
++ Use torches, not candles. If you must use candles, stand them in a wide dish of sand or water and never sleep with one lit.
+- In a lift: press the alarm, shout and bang at intervals. Do not force the doors or climb out.
+- If someone relies on medical equipment, move them early to a hospital or a place with power.
+! Never run a generator, barbecue, camping stove or car engine indoors or in a garage. The fumes have no smell and they kill.
+? US CDC and Ready.gov power outage advice
+> co
+> food-order
+> power
+
+@ stay-go | Systems down | Stay or leave? | evacuate bug out travel road
+= Stay if home is safe and you have water. Leave early if it is not.
+# Leave when
+- There is fire, flooding, gas, a chemical leak or structural damage.
+- Officials tell you to go.
+- You will run out of water and cannot find more.
+- Someone needs care you cannot give.
+# Before you go
++ Decide where you are going, plus a second place if the first fails.
++ Tell someone. Leave a note inside with names, date, route and destination.
++ Turn off gas, water and electricity at the mains.
++ Take water, medicines, documents, cash, warm layers, food, a light and a map.
++ Wear strong shoes and long trousers.
+# On the road
+- On foot, plan on 3 km an hour with a group, and less with children or hills.
+- Travel in daylight. Rest for ten minutes every hour.
+- Do not drive or walk through flood water. Knee-deep moving water can take you off your feet.
+$ position
+> gobag
+
+@ gobag | Systems down | The bag to have ready | kit pack 72 hours prepare
+= Enough for three days, light enough to carry for an hour.
+- Water: 2 litres to carry, plus a way to treat more
+- Food that needs no cooking
+- Medicines for a week, and a written list of doses
+- First aid kit with a tourniquet you know how to use
+- Torch and spare batteries, and a small radio
+- Power bank and cable
+- Warm layer, waterproof, hat, spare socks
+- Foil blanket or sleeping bag, and a large plastic sheet
+- Lighter and matches in a dry bag
+- Knife or multi-tool, cord, strong tape
+- Copies of ID, insurance and phone numbers on paper
+- Cash in small notes
+- Whistle, paper map, pencil and notebook
+- Soap, toilet paper, bags, period products
+- Glasses, baby or pet supplies
+$ check-kit
+
+@ water-find | Water | Find water | thirsty no water source
+= Use what is already in the building first.
+# At home
+- Water in bottles, kettle, ice trays and jugs.
+- Hot water tank. Turn off its power or gas first. Turn off the mains inlet, open a hot tap upstairs to let air in, then drain from the tap at the bottom.
+- Pipes. Open the highest tap a little, then collect from the lowest tap.
+- Toilet cistern (the tank, not the bowl), only if no cleaning block or chemical was used in it. Treat it first.
+! Do not drink water from radiators, heating systems, swimming pools, spa baths, waterbeds or car radiators. Treatment does not remove those chemicals. Pool water is fine for washing and flushing.
+# Outside
+- Rain, collected from a clean sheet or container. Let the first few minutes of roof water run away.
+- Springs and moving streams, uphill of houses, farms and roads.
+- Dew: wipe grass with a cloth at dawn and wring it out.
+- Follow valleys downhill, green plants, or animal tracks that join up.
+! Do not drink sea water, urine or alcohol. They dry you out faster.
+! Avoid water with an oily film, chemical smell, bright algae or dead animals. Boiling does not make it safe.
+> water-safe
+
+@ water-safe | Water | Make water safe to drink | boil bleach purify filter disinfect
+= Boiling is the most reliable way. If you cannot boil, use plain bleach.
+# First, clear it
+- Let cloudy water stand, then pour it through a coffee filter or clean, tightly folded cloth.
+# Boil
++ Bring it to a full rolling boil for 1 minute. Above 2,000 metres, boil for 3 minutes.
++ Let it cool with the lid on. Store it covered.
+# Bleach
++ Use only plain liquid bleach with no scent, colour or added cleaner. In Spain, look for "apta para la desinfección del agua de bebida" on the label.
++ For bleach of 5 to 9%, add 2 drops per litre. For 1% bleach, add 10 drops per litre.
++ Double the dose if the water is cloudy, coloured or very cold.
++ Stir, then wait 30 minutes. It should smell faintly of chlorine. If it does not, repeat the dose once and wait 15 minutes more.
+$ bleach
+# Sun, if you have nothing else
++ Fill clear plastic (PET) bottles of 2 litres or less with clear water. Remove labels.
++ Lay them in full sun for 6 hours, or for 2 days in a row if it is cloudy. It does not work in steady rain.
+# Filters
+- Most portable filters stop bacteria and parasites, but not viruses. Filter first, then boil or use bleach.
+! None of these remove fuel, pesticides, heavy metals or salt. Find other water.
+? US CDC and EPA emergency water advice; Eawag SODIS manual
+
+@ water-store | Water | How much, and how to store it | ration litres amount storage
+= Plan on 4 litres per person per day: about half to drink, half for food and washing.
+- Hot weather, hard work, illness, pregnancy and breastfeeding all need more.
+- Do not ration drinking water to make it last. Drink what you need today and look for more. Cut effort, sweat and washing instead.
+- Dark yellow urine, headache or dizziness means drink now.
+- Use food-grade containers. Not milk or juice bottles, which grow germs.
+- Clean a container first: 1 teaspoon of plain bleach in 1 litre of water, shake, wait 30 seconds, pour away.
+- Label with the date. Keep cool, dark and away from fuel. Replace home-filled water every 6 months.
+- If water is short, eat less, above all less protein and salt. Digestion uses water.
+$ rations
+
+@ hurt | First aid | Someone is hurt: check in this order | injury accident emergency assess
+= Danger, bleeding, breathing, then everything else.
++ Danger: make sure you will not be hurt too.
++ Send someone for help or call 112. Put the phone on speaker.
++ Heavy bleeding: press hard on it now.
++ Response: speak loudly and tap both shoulders.
++ Breathing: tilt the head back, lift the chin, look and listen for up to 10 seconds. Gasping is not breathing.
++ Not breathing normally: start CPR.
++ Breathing but unresponsive: roll onto their side with the head tilted back. If a serious injury is likely, move them as little as you can, but keep the airway open.
++ Keep them warm, including underneath. Check again every few minutes and write down what you see.
+! This app is no substitute for trained help. Use it when help is delayed or out of reach.
+? Resuscitation Council UK and European Resuscitation Council 2025
+> bleeding
+> cpr
+> choking
+> burns
+> shock
+
+@ bleeding | First aid | Heavy bleeding | blood wound cut tourniquet
+= Press hard, straight on the wound, and do not stop to look.
++ Press with your hands, using any clean cloth. Lean your weight on it.
++ Deep wound: pack cloth or gauze right into it, then press hard for at least 10 minutes. Do not pack the chest or belly.
++ If blood soaks through, press harder and add more on top.
++ Once it slows, bind it firmly. Fingers or toes beyond it should stay warm and pink.
+# Tourniquet, for an arm or leg when pressure fails
++ Place it 5 to 7 cm above the wound, never on a joint.
++ Tighten until the bleeding stops. It will hurt a lot.
++ Write down the time. Leave it in view.
++ Still bleeding? Add a second one just above the first.
+! Do not loosen it. Only trained medical staff should take it off.
+! Leave stuck objects in. Pad around them and press on both sides.
+- No proper tourniquet: use a strip at least 4 cm wide and a stick to twist it tight. Never use wire or thin cord.
+# Severed finger or limb
+- Wrap it in clean damp cloth, seal in a bag, and put that bag on ice in another bag. Never put it straight on ice.
+$ timelog
+? Resuscitation Council UK 2025
+
+@ cpr | First aid | CPR: not breathing | heart cardiac arrest resuscitation unconscious
+= If they do not respond and do not breathe normally, start. You cannot make it worse.
+# Adult
++ Kneel beside the chest. Put the heel of one hand on the lower half of the breastbone, the other hand on top.
++ Push straight down 5 to 6 cm, twice a second. Let the chest rise fully each time.
++ If you know how, give 2 breaths after every 30 pushes: head back, chin up, pinch the nose, blow for 1 second until the chest starts to rise.
++ If you cannot give breaths, keep pushing without a pause.
++ Send someone for a defibrillator (AED). Turn it on and do what it says.
++ Swap every 2 minutes if you can. It is tiring.
+$ cpr
+# Child or baby
++ Give 5 breaths first.
++ Then 30 pushes and 2 breaths, over and over.
++ Push down one third of the chest: about 5 cm for a child with one or two hands, about 4 cm for a baby with both thumbs, hands around the chest.
++ For a baby, keep the head level and seal your mouth over their mouth and nose.
++ Alone with no phone to hand: do 1 minute of CPR before you go for help.
+# Drowning
+- Give 5 breaths first, then carry on as above.
+# When to stop
+- They start to breathe, help takes over, it becomes unsafe, or you cannot go on. With no hospital to reach, survival is unlikely after about 30 minutes, except in the very cold or after drowning in icy water. Stopping then is not a failure.
+? Resuscitation Council UK and ERC 2025. The advice on stopping is general wilderness first-aid practice.
+
+@ choking | First aid | Choking | airway food stuck
+= If they can cough, tell them to cough. If they cannot, act.
+# Adult or child over 1
++ Lean them forward. Give up to 5 sharp blows between the shoulder blades with the heel of your hand.
++ Then up to 5 belly thrusts: stand behind, fist above the navel, pull sharply in and up.
++ Repeat 5 and 5 until it clears.
++ If they pass out, start CPR.
+# Baby under 1
++ Lay the baby face down along your forearm, head low. Give up to 5 back blows.
++ Turn the baby over. Give up to 5 chest thrusts with two fingers in the centre of the chest.
++ Repeat. If they go limp, start baby CPR.
+! Never give belly thrusts to a baby. For someone pregnant or very large, use chest thrusts.
+! Do not sweep a finger blindly in the mouth. Remove only what you can see.
+- Anyone who had belly thrusts should be checked by a medic when possible.
+? Resuscitation Council UK 2025
+> cpr
+
+@ burns | First aid | Burns | scald fire hot chemical
+= Cool the burn with cool water for 20 minutes. It still helps up to 3 hours later.
++ Move away from the heat. If clothes are on fire: stop, drop, roll.
++ Run cool or lukewarm water over the burn for 20 minutes. If water is short, use a wet cloth and keep re-wetting it.
++ Take off rings and clothes near the burn. Leave anything that is stuck.
++ Keep the rest of the body warm.
++ Lay cling film or a clean plastic bag over it. Do not wrap tightly. Do not use cling film on the face.
++ Give the usual dose of paracetamol or ibuprofen, and plenty to drink.
+- Chemical burn: brush off dry powder, then rinse with lots of water for much longer.
+- Electrical burn: cut the power before you touch them. They need medical care even if it looks small.
+! No ice, butter, toothpaste or cream. Do not pop blisters.
+! Get help for burns larger than the person's hand, or on the face, hands, feet, joints or genitals, or white or charred skin, or any burn on a small child.
+? NHS burns advice
+
+@ shock | First aid | Shock, chest pain and stroke | collapse heart attack stroke pale
+= Lay them down, keep them warm, get help. Speed matters.
+# Shock after injury or blood loss
+- Signs: pale, cold, sweaty, fast weak pulse, confused.
++ Stop the bleeding.
++ Lay them flat. Keep them warm, above and below.
++ If they are fully awake and medical help is many hours away, small sips of water are reasonable. Not if they have a belly wound or are vomiting.
+# Chest pain or tightness, maybe in arm, jaw or back
++ Sit them down, knees bent. Keep them still.
++ One 300 mg aspirin, chewed, if they are an adult with no aspirin allergy and no bleeding problem.
++ Help them take their own angina medicine.
++ Be ready to start CPR.
+# Stroke
+- Face droops, an arm is weak, or speech is slurred. Note the time it began. Get them to a hospital if there is any way at all. Give no food, drink or aspirin.
+# Severe allergic reaction
+- Swollen face or tongue, noisy breathing, faint, rash. Use their adrenaline pen in the outer thigh. Lay them down, or sit them up if breathing is hard. Give a second pen after 5 minutes if there is no change.
+# Low blood sugar in a person with diabetes
+- Shaky, sweaty, confused. If they can swallow, give 15 to 20 g of sugar: 4 teaspoons, or a small glass of juice. Repeat after 15 minutes. Nothing by mouth if they cannot swallow.
+? Resuscitation Council UK 2025
+
+@ wounds | First aid | Clean wounds and spot infection | cut stitches infected sepsis
+= Washing a wound well does more than any cream.
++ Wash your hands.
++ Rinse the wound with plenty of drinking-quality water, at least half a litre, under some force. A clean bag with a pinhole works.
++ Pick out dirt you can see. Do not put alcohol, iodine or peroxide into the wound itself.
++ Cover with a clean dressing. Change it every day, or when wet or dirty.
+- Do not close bites, deep punctures or dirty wounds. Let them heal open under a dressing.
+- Ask about tetanus. A dirty wound with no booster in the last 10 years needs one when possible.
+# Infection
+- Spreading redness, heat, swelling, pus, worse pain after day two. Draw a line around the red area and check it every few hours.
+! Red streaks, fever with shivering, fast breathing, confusion or mottled skin can mean sepsis. This kills in hours. Find a hospital or any medic now.
+- Animal bites: wash with soap and running water for 15 minutes. Rabies treatment has to start before symptoms do.
+
+@ broken | First aid | Broken bones, sprains and head injuries | fracture splint neck back concussion
+= Keep it still, in the position you found it.
++ Stop any bleeding. Cover an open break with a clean damp dressing. Do not push bone back in.
++ Splint above and below: joints either side of a broken bone, or bones either side of a hurt joint. Use sticks, card, a rolled magazine, or strap a leg to the other leg.
++ Pad it well. Tie firmly, but not over the break.
++ Check fingers or toes: warm, pink, can they feel? If not, loosen it.
+- Sprain: rest it, cool it for 15 to 20 minutes with cloth in between, wrap it, raise it.
+# Neck or back
+- After a fall or crash with neck pain, tingling or weakness, keep the head still and do not move them unless there is danger. If you must, roll head and body together.
+# Head
+! Get help for repeated vomiting, worsening headache, a seizure, unequal pupils, clear fluid from nose or ear, growing sleepiness, or confusion. Do not leave them alone for 24 hours.
+
+@ cold | First aid | Too cold: hypothermia and frostbite | freezing shivering winter
+= Dry, insulated, sheltered, then fed. Do it gently.
+- Signs: shivering, clumsy, mumbling, confused. If shivering stops and they are drowsy, it is severe.
++ Get out of wind and wet.
++ Insulate from the ground first. It steals more heat than the air.
++ Swap wet clothes for dry ones. Cover the head and neck.
++ Wrap in blankets, then something windproof such as foil or plastic. Share body heat.
++ If fully awake, give warm sweet drinks and food. No alcohol.
++ Put wrapped warm bottles at the armpits, chest and groin.
+! Do not rub limbs, use a hot bath, or make a very cold person walk. Handle them gently.
+! A very cold person can look dead. Check breathing for a full minute. If there is none, start CPR and keep warming.
+# Frostbite
+- Numb, waxy, white or grey skin. Warm it in water that feels warm, not hot, to your elbow. Only do this if it cannot freeze again. Do not rub it.
+> warm
+
+@ heat | First aid | Too hot: heat exhaustion and heatstroke | hot summer sunstroke
+= Hot and confused is an emergency. Cool first, move later.
+# Heat exhaustion
+- Heavy sweat, headache, cramps, sick, dizzy, but thinking clearly.
++ Shade, lie down, loosen clothes, sip water or rehydration drink. Should improve within 30 minutes.
+# Heatstroke
+- Confused, stumbling, collapsed or fitting, with very hot skin. They may still be sweating.
++ Put them in cold water up to the neck and hold the head up. A bath, stream or paddling pool will do.
++ No bath: soak them all over, fan hard and keep re-wetting. Put cold packs on neck, armpits and groin.
++ Cool for 15 minutes or until they think clearly again.
+! Do not give drinks to someone who is confused or drowsy.
+# Avoid it
+- Rest from noon to five. Close shutters by day, open windows at night. Wet your clothes. Check older people twice a day.
+? Resuscitation Council UK 2025
+
+@ sick | First aid | Diarrhoea, vomiting and dehydration | ors rehydration cholera stomach
+= Replace what is lost, a sip at a time. The drink below saves lives.
+# Rehydration drink
++ 1 litre of safe water
++ 6 level teaspoons of sugar
++ Half a level teaspoon of salt
++ Stir until clear. Taste it: no saltier than tears. Throw away after 24 hours.
+! Measure the salt carefully. Too much is dangerous, above all for children. If unsure, use less.
+# How to give it
+- Adults: a glass after each loose stool, plus normal drinks.
+- Children: a teaspoon every minute or two. If they vomit, wait 10 minutes, then go slower.
+- Babies: keep breastfeeding, and offer it in between.
+- Start eating plain food again as soon as they can.
+! Sunken eyes, no tears, no urine for 8 hours, very sleepy, or blood in the stool means get medical help. In a baby, this can happen within hours.
+- Keep the sick person away from food. Use a separate toilet or bucket. Wash hands with soap: gel does not stop some stomach bugs.
+? WHO; Rehydration Project
+
+@ poison | First aid | Poison, fumes, bites and seizures | carbon monoxide snake tick fit epilepsy sting
+= Get away from the source, then keep the airway open.
+# Swallowed poison
+- Do not make them vomit. Rinse the mouth. Keep the container. In Spain, the poison line is 91 562 04 20.
+# Carbon monoxide
+- Headache, dizzy, sick, and several people or pets ill at once. Get everyone out into fresh air now.
+# Snake bite
++ Keep still and calm. Take off rings and watches. Splint the limb and keep it still.
++ Carry them to help rather than letting them walk.
+! Do not cut, suck, ice or tie off the bite.
+# Ticks
+- Grip close to the skin with fine tweezers and pull straight out. Watch for a spreading rash for 4 weeks.
+# Seizure
++ Move hard things away and cushion the head. Do not hold them down. Put nothing in the mouth.
++ Time it. When it ends, roll them onto their side.
+! More than 5 minutes, or one after another, needs a hospital.
+> co
+
+@ birth | First aid | A baby is coming | childbirth pregnant labour delivery
+= Most births go well with a calm helper, warmth and clean hands.
++ Try to reach a midwife, nurse or doctor. Wash your hands. Warm the room and some towels.
++ Let the mother choose her position. Off the back is often easier.
++ As the head appears, she should pant, not push hard. Support the head lightly. Never pull.
++ If the cord is round the neck and loose, slip it over the head.
++ Hold on: babies are slippery. Note the time.
++ Dry the baby firmly at once. Lay it on the mother's bare chest and cover both, with a hat on the baby.
++ Baby not crying? Rub the back firmly. Still not breathing after a minute: head level, 5 small breaths over mouth and nose, then baby CPR.
++ Leave the cord alone. The placenta usually comes within an hour. Never pull the cord. Keep the placenta in a bag with the baby.
++ Start breastfeeding early. It helps the womb tighten.
+- If you cannot reach help for many hours, wait until the cord stops pulsing. Then tie it tightly in two places, 15 cm or more from the baby, and cut between with a boiled blade.
+! Bleeding more than two cupfuls, or that does not slow: rub the belly firmly just below the navel until the womb feels hard, keep the baby feeding, lay her down, keep her warm, and get help.
+! A hand, foot, bottom or cord showing first needs a hospital. If the cord shows, get her on knees and chest, hips high, and go now.
+
+@ medicines | First aid | Medicines and long-term illness | insulin prescription pharmacy tablets diabetes
+= Make a list today: name, dose, how many days are left.
+- Ask for the longest supply you can get, early. Pharmacies may help without the computer if you bring the box.
+- Never stop these suddenly without advice: heart and blood pressure tablets, epilepsy medicine, steroids, insulin, antidepressants, strong painkillers, tranquillisers.
+- Insulin in use keeps about 4 weeks below 25 to 30 °C. Check your leaflet. Keep spare insulin cool in a clay pot or damp cloth in moving air. Never let it freeze.
+- Most tablets kept dry and cool stay useful somewhat past their date. Do not rely on expired insulin, liquid antibiotics or adrenaline if you have any other choice. An expired adrenaline pen is better than none.
+- Do not share antibiotics or take leftovers for a cold. They will not work, and you may need them.
+- Paracetamol for adults: at most 1 g at a time, 4 times in 24 hours, 4 hours apart. Many cold remedies contain it too. An overdose destroys the liver.
+- Dialysis, oxygen or ventilator at home: move early to a working hospital.
+$ timelog
+$ medical
+
+@ teeth-eyes | First aid | Eyes, teeth and small troubles | toothache eye blister splinter
+= Small problems grow when there is no clinic. Treat them early.
+- Something in the eye: rinse with clean lukewarm water from the inner corner outwards. Do not rub.
+- Chemical in the eye: rinse for at least 20 minutes, holding it open. Then get help.
+- Object stuck in the eye: leave it. Cover both eyes loosely. Get help.
+- Toothache: rinse with warm salt water, take painkillers, avoid chewing there. A swollen face, fever, or trouble swallowing or opening the mouth is an emergency.
+- Knocked-out adult tooth: hold the crown, rinse for a few seconds, push it back in the socket, and bite on cloth. Or carry it in milk.
+- Blister: leave it closed. Pad around it. If it bursts, wash and cover it.
+- Nosebleed: lean forward, pinch the soft part for 10 to 15 minutes without looking.
+
+@ warm | Warmth and shelter | Keep warm with no heating | cold house insulation winter
+= Heat people, not rooms.
++ Choose one small room on the sunny side. Everyone and the pets move in.
++ Hang blankets over windows and doors. Put rugs, card or clothes on the floor.
++ Build a small tent or den inside the room and sleep together.
++ Wear loose layers, a hat and dry socks. Change damp clothes before bed.
++ Eat before you sleep. Take a wrapped bottle of hot water to bed.
+- Let sun in by day. Close everything at dusk.
+- Leave a small gap for air if you burn anything at all.
+- If pipes may freeze: turn off the water at the mains and drain the taps. Keep that water.
+! Never heat a room with a barbecue, gas hob, camping stove or patio heater.
+> co
+> cold
+
+@ shelter | Warmth and shelter | Shelter outdoors | tent tarp camp build sleep
+= Stop two hours before dark. Wind and wet are the enemies.
++ Pick high, flat, dry ground out of the wind. Avoid valley floors, dry stream beds, lone trees and dead branches overhead.
++ Make a bed first: 20 cm or more of dry leaves, branches or grass, pressed down.
++ Tie a rope between two trees, hang a sheet over it, and peg the sides low. Point the end into the wind.
++ No sheet: lean branches along a long pole and cover with 50 cm or more of leaves. Make it only just bigger than you.
++ Close the doorway with a bag or branches.
+- Snow: dig a trench or a hole behind a drift, with a raised bed and an air hole as wide as your arm. Keep it clear.
+- Hot, dry places: rest in shade by day, raised off the ground. Move at dawn and dusk.
+- A car is good shelter, unless it is hot. Stay with it if you break down somewhere remote. Clear snow from the exhaust before you run the engine, 10 minutes an hour, with a window open a little.
+
+@ fire | Warmth and shelter | Make a fire | flame light tinder wood
+= Gather three times more small, dry wood than you think you need.
++ Clear a circle 3 metres wide down to bare earth. Check the wind. Have water or soil ready.
++ Tinder: dry grass, birch bark, pine resin, cotton wool, tissue, or crisps (they burn well).
++ Kindling: twigs from match-thin to pencil-thick. They should snap, not bend.
++ Build a loose cone and light it on the side the wind comes from. Add thicker wood slowly.
+- In rain: use dead branches still on the tree. Split them, as the inside is dry.
+- To light it: lighter, matches, a battery touched to fine steel wool, or a magnifying glass at midday.
+- To put it out: drown it, stir it, drown it again. It is out when you can hold your hand in it.
+! Do not light fires outdoors in dry summer conditions. In much of Spain it is banned then, and one spark can burn a village.
+! Never burn treated or painted wood, or plastic, for cooking. Do not cook over oleander, which is poisonous.
+
+@ co | Warmth and shelter | Carbon monoxide | co fumes gas generator heater headache
+= It has no smell. If two people have a headache at once, get out.
+- Made by anything that burns: generators, barbecues, stoves, boilers, engines and fires.
+- Signs: headache, dizziness, feeling sick, confusion, sleepiness.
++ Get everyone and the pets outside.
++ Do not go back in to switch things off.
++ Not breathing: start CPR in fresh air.
++ Anyone who passed out, is confused or is pregnant needs a hospital even if they feel better.
+- Generators: outdoors only, at least 6 metres from any door, window or vent, with the exhaust pointing away.
+- A battery CO alarm costs little. Buy one now.
+? US CDC and Ready.gov
+
+@ food-order | Food | What to eat first, and what is safe | fridge freezer spoil rotten
+= Fridge, then freezer, then cupboard. Keep the doors shut.
+- A closed fridge keeps food safe for about 4 hours.
+- A full freezer lasts about 48 hours, a half-full one about 24. Leave it closed.
+- After that, throw out meat, fish, milk, eggs, cooked rice and leftovers that have been above 4 °C for more than 2 hours.
+- Food that still has ice crystals can be cooked or frozen again.
+- Hard cheese, butter, bread, fruit, whole vegetables, jam, mustard and ketchup last much longer.
+- Tins are good for years past their date if they are not bulging, leaking, rusted through or badly dented at the seam.
+! Do not taste food to test it. If in doubt, throw it out.
+- In cold weather, use a balcony or shaded box as a fridge, if it stays below 4 °C.
+? US CDC and USDA power outage food safety
+
+@ cook | Food | Cook with little fuel | stove boil gas save
+= Cut it small, keep the lid on, let it finish by itself.
+- Soak beans overnight, and pasta or rice for an hour. They then cook in much less time.
+- Hay box: bring a stew to the boil for 10 minutes, then wrap the closed pot in blankets inside a box for 4 to 6 hours. Heat it to boiling again before eating.
+- Red kidney beans must boil hard for 10 minutes. Undercooked, they are poisonous.
+- Cook meat until no pink is left and the juices run clear.
+- Outdoor stove: three bricks around a small fire hold a pot and save half the wood.
+- Use cooking water again for soup.
+! Cook with flames outdoors or on a fixed hob with a window open. Never use a camping stove or barbecue in a closed room.
+> co
+
+@ ration | Food | Make food last | calories hunger ration amount
+= People can live weeks without food, but only about three days without water.
+- Aim for 2,000 kcal a day each. Resting adults can manage on 1,200 for a while. Children, pregnant women and people working need their full share.
+- Count your food in days, not in packets.
+- Eat something at regular times. It keeps people calm.
+- High-energy food per 100 g: oil 880 kcal, nuts 600, chocolate 530, sugar 400, dry pasta or rice 350, dry beans 340, tinned fish 200.
+- After several days of almost no food, start again with small, frequent meals. A sudden large meal can be dangerous.
+$ rations
+
+@ forage | Food | Wild food and fishing | plants berries hunt mushrooms edible
+= Eat only what you can name with certainty. A mistake costs more than a hungry day.
+! Never eat wild mushrooms unless an expert who is with you says so. Cooking does not remove the poison.
+! Avoid plants with milky sap, umbrella-shaped flower heads, an almond smell in leaves, or shiny three-part leaves. Hemlock looks like wild carrot and parsley.
+- Usually easy to recognise: blackberries, nettles (gloves on, then boil), dandelion, walnuts, sweet chestnuts, almonds from sweet trees, prickly pears, rosemary.
+- Sweet chestnuts have a very spiny case and a pointed nut with a tuft. Horse chestnuts are round and poisonous.
+- Acorns need soaking in several changes of water until they are no longer bitter.
+- Fish: most freshwater fish in Europe are safe if fresh and well cooked. Try dawn and dusk.
+- Mussels and clams: avoid them near towns and harbours, and from May to August.
+- Do not trust "taste tests" for unknown plants. A few bites of some species can kill.
+
+@ toilet | Health and home | Toilets with no water | sewage flush bucket latrine
+= Keep waste away from water, hands and flies.
+# Flush by hand
+- If drains still work, pour a bucket of used water into the bowl quickly. In a flat, check with neighbours below first.
+# Bucket toilet
++ Line a strong bucket with two bags, or drain the toilet bowl and line that.
++ After each use, cover with a cup of ash, sawdust, soil or cat litter.
++ Tie the bag when half full. Store it outside, shaded and closed.
+- Separate urine if you can. It cuts smell and volume.
+# Outdoors
+- Dig a hole 15 to 20 cm deep, at least 60 metres from water. Cover it.
+- For a group, dig a narrow trench about 1 metre deep, 30 metres or more from any well and downhill. Cover with soil after each use.
+> hygiene
+
+@ hygiene | Health and home | Stay clean with little water | soap wash hands disease
+= Clean hands at three moments: after the toilet, before food, after caring for the sick.
+- Tap from a bottle: pierce a small hole near the base, loosen the cap to let it flow, tighten it to stop.
+- Soap and dirty-looking water still beat no wash. Use safe water for wounds, teeth and babies.
+- Wash daily with a wet cloth: face, armpits, groin, feet. Dry well, above all between the toes.
+- Surface cleaner: 20 ml of plain bleach in 1 litre of water. Leave it on for 10 minutes. Make it fresh each day.
+! Never mix bleach with ammonia, vinegar, toilet cleaner or any acid. The gas can kill.
+- Keep rubbish closed and away from the house. It brings rats and flies.
+- Dry clothes and bedding in the sun.
+- When someone has a cough or fever: separate room, open window, mask, own cup.
+- A dead body is rarely an infection risk. Cover it, use gloves, keep it cool, write down name, place and time, and tell the authorities.
+
+@ kids | People | Children, older people and pets | baby family elderly dog
+= Keep to a routine and tell the truth in small words.
+- Say what happened, what you are doing about it, and what comes next. Then stop talking about it for a while.
+- Give children a real job and a few familiar things.
+- Write your name and phone number, or meeting place, on a small child's arm or inside their clothes.
+- Babies: breastfeed if possible. Make formula only with boiled water, at the strength on the tin. Never dilute it to stretch it.
+- Older people feel heat, cold and thirst less. Offer drinks. Check feet, medicines, glasses and hearing-aid batteries.
+- People with dementia do better in familiar rooms with the same faces.
+- Dogs need about 50 ml of water per kg a day. Keep pets on a lead or indoors. No chocolate, onion, grapes or raisins.
+
+@ together | People | Work with others | community neighbours safety security group
+= Most people help in a disaster. Plan for the few who do not, without treating everyone as a threat.
+- Meet daily, for a short time. One person speaks at a time. Write down who does what.
+- Share information openly. Rumours fill silence.
+- Pool cooking, childcare and watch duty.
+- Talk quietly about your stores. Give through a group rather than at your own door.
+- At night: close curtains, lock doors, keep a light and whistle by the bed.
+- When someone is angry: keep your distance, open hands, low voice, let them leave. Things can be replaced.
+- Avoid crowds that are pushing. If you are caught in one, keep arms up in front of your chest, move with it and diagonally to the edge.
+
+@ mind | People | Stay steady | panic stress anxiety fear grief sleep
+= Fear is normal. Slow the body first and the mind follows.
++ Breathe in for 4 seconds and out for 6. Do it ten times.
++ Name five things you can see, four you can hear, three you can touch.
++ Do the next small useful thing: drink water, tidy a shelf, check on someone.
+- Limit news to set times.
+- Keep days and nights apart. Get daylight in the morning.
+- Talk to someone each day. Ask others how they slept.
+- Cut back on alcohol. It makes sleep, cold and judgement worse.
+- After something terrible, stay with the person, keep them warm, listen, and do not push them to talk.
+! If you or someone else feels unable to go on, do not stay alone with it. Tell someone near you now, and stay together. In Spain, call 024 if phones work.
+
+@ radio | Contact | Radio: where to listen and call | frequency walkie fm pmr cb shortwave
+= A battery or car radio is your best source of news when the internet is gone.
+# Listen
+- FM, 87.5 to 108 MHz: search slowly from one end to the other. Do it on the hour.
+- DAB+ digital radio, if your set has it.
+- Spain: Radio Nacional (RNE) is on FM and DAB+. It closed its medium-wave (AM) transmitters at the end of 2025, so an AM-only radio will not find it.
+- At night, medium and short wave can bring in stations from other countries.
+- A car radio works with the engine off. Keep it to 10 minutes an hour.
+# Talk, no licence needed in Europe
+- PMR446 walkie-talkies: 0.5 to 3 km in town, more from a hill. Channel 1 is 446.00625 MHz.
+- Mountain safety channel in Spain: channel 7, tone 7 (446.08125 MHz, 85.4 Hz).
+- CB radio: channel 9 (27.065 MHz) for emergencies, channel 19 (27.185 MHz) for road users.
+# Distress channels, for real emergencies only
+- Boats: VHF channel 16 (156.800 MHz)
+- Aircraft: 121.500 MHz
+# How to call
++ Listen first. Press, wait one second, then speak.
++ Say who you are calling, who you are, and where you are. End with "over".
++ In danger to life, say "Mayday" three times, then place, problem, and number of people.
+- Agree set times to listen, such as the first 5 minutes of every third hour. It saves batteries.
+? RTVE; Canal 7-7 PMR initiative
+
+@ signal | Contact | Signal for rescue | sos whistle mirror help helicopter
+= Threes mean help. Make yourself big, bright and different from the background.
+- Whistle or light: three short, three long, three short. In mountains: six signals in a minute, wait a minute, repeat. The answer is three a minute.
+- Mirror: hold two fingers out in front of the target and flash the light across them. It can be seen for many kilometres.
+- Ground signs, 3 metres or bigger: V means need help, X means need a doctor, and an arrow shows which way you went.
+- To a helicopter: both arms up in a Y means yes, I need help. One up and one down means no.
+- Three fires in a triangle. Green leaves make white smoke by day.
+- Stay in one place once you have signalled.
+$ sos
+$ morse
+
+@ lost | Finding the way | Lost | navigation direction map
+= Stop. Sit. Drink. Most lost people make it worse in the first half hour.
++ Think back to the last place you were sure of. How long ago was it?
++ Look at the position tool. The GPS works without internet or signal.
++ If you know the way back, retrace it. Otherwise stay put if someone knows your route.
++ If you must move, follow one line: a path, wall, fence or power line. Mark each turn.
+- Do not follow a stream down steep ground. It can lead to cliffs.
+- In fog or dark, stop and wait.
+$ position
+$ compass
+> direction
+> signal
+
+@ direction | Finding the way | Find north without a phone | sun stars compass polaris stick
+= Practise once while the phone still works.
+# Sun
+- It rises roughly east and sets roughly west. At its highest point, it is due south in Europe.
+- Clock time is not sun time. In mainland Spain the sun is highest at about 13:15 in winter and 14:15 in summer.
+- Shadow stick: mark the tip of a stick's shadow, wait 20 minutes or more, mark it again. The line from the first mark to the second runs roughly west to east.
+# Watch with hands, northern half of the world
+- Point the hour hand at the sun. Halfway between it and 12 is roughly south. In summer time, use 1 in place of 12. In Spain, use 1 in winter and 2 in summer.
+# Stars
+- Find the Plough (Big Dipper). Follow the two stars at the end of its bowl, five times their distance, to the North Star. It is not very bright, and it barely moves.
+- Orion's belt rises almost due east and sets almost due west.
+# Not reliable
+- Moss grows on any damp side of a tree.
+$ sun
+
+@ power | Power and light | Keep the phone alive | battery charge solar power bank save
+= The screen, the signal search and the cold use most of your battery. Cut those three.
++ Airplane mode, always, when there is no network. Searching for signal drains fast.
++ Battery saver on, brightness at the lowest you can read. This app is black with no blue light to help with that.
++ Turn off Bluetooth, Wi-Fi, location and always-on display.
++ Turn it fully off overnight if you do not need an alarm.
++ Keep it warm, inside your clothes. Batteries fade in the cold.
+- One person's phone on at a time. Share it.
+# Charge it
+- Car: USB socket or 12 V charger. Run the engine outdoors for 15 minutes in each hour of charging, never in a garage.
+- Laptop: a full one can fill a phone two or three times. Shut it down and use its USB port, if it still gives power.
+- Solar panel: 10 W or more, facing the sun square on. Charge a power bank, not the phone, and keep the phone in shade.
+- Best range for battery life is 20 to 80%, but in an emergency, fill it.
+! Do not open lithium batteries or wire bare cells to a phone. A swollen, hot or hissing battery goes outside, away from people.
+$ battery
+
+@ light | Power and light | Light without mains | torch lamp candle
+= One small light, pointed at the ceiling, is enough for a room.
+- Stand a torch or phone under a clear bottle of water. It spreads the light.
+- Use low torch power. Your eyes adjust in 20 minutes.
+- Red light keeps your night vision. This app has a red night mode.
+- Solar garden lights: charge outside by day, bring in at night.
+- Oil lamp: a cotton wick through a cork or foil float in a glass of cooking oil over water. Never petrol.
+! Candles: wide dish, away from curtains, pets and children. Never leave one burning while you sleep.
+$ torch
+
+@ nuclear | Dangers | Nuclear blast or radiation | fallout bomb atomic power plant
+= Get inside. Stay inside. Stay tuned.
++ Bright flash: do not look. Drop face down behind anything solid and cover your head. The blast wave can take 30 seconds or more to arrive.
++ You may have 10 minutes or more before fallout lands. Get into the nearest brick or concrete building.
++ Go to the basement, or the middle floors of a tall building, away from outside walls and roof.
++ Close windows and doors. Turn off fans and air conditioning.
++ If you were outside: take off your outer clothes, bag them and put them far away. Shower with soap, no conditioner. Or wipe skin and hair with a wet cloth.
++ Stay in for at least 24 hours, unless told to leave. The first hours are by far the worst.
+- Food and drink from inside the building or in sealed containers are safe. Wipe the packets first.
+- Do not go out to fetch family. Schools and workplaces shelter people too.
+- Iodine tablets protect only the thyroid, and only against one substance. Take them only when officials say so.
+? Ready.gov and US CDC
+
+@ chemical | Dangers | Gas leak or chemical cloud | toxic hazmat smell
+= Move away, across the wind and uphill.
+# Gas smell at home
++ No flames, no switches, no phone inside.
++ Open windows, turn off the gas at the meter, get out, warn neighbours.
+# Chemical cloud outside
++ Go indoors. Close windows, doors and vents. Turn off air conditioning.
++ Choose an upstairs room with few windows. Tape the gaps. Damp towels under doors.
++ Listen for the all-clear, then open everything.
+# On your skin
+- Take clothes off, cutting them rather than pulling over the head. Rinse with lots of water.
+
+@ quake | Dangers | Earthquake or damaged building | tremor collapse rubble tsunami
+= Drop, cover, hold on.
++ Get down, get under a strong table, hold on to it. If there is none, protect head and neck by an inside wall.
++ Do not run outside while it shakes. Falling tiles and glass hurt the most people.
++ In bed, stay there with a pillow over your head. In a car, stop away from bridges and stay in.
++ Afterwards: shoes on, check for gas, leave by the stairs, stay clear of buildings. Expect more shocks.
+- On the coast: if it was strong or lasted over 20 seconds, walk to high ground at once. Do not wait for a warning.
+- Trapped: cover your mouth, tap on a pipe three times, shout only as a last resort.
+
+@ flood | Dangers | Flood and storm | dana rain river lightning hurricane wind
+= Go up, not out. Never drive into water.
++ Move upstairs early with water, food, light, phone and documents.
++ Turn off electricity and gas if you can do it standing dry.
++ Leave the car. Never go down to a garage or basement to save it. People die there every time.
++ On foot, keep out of moving water. If you must cross, use a stick and face upstream.
+- Trapped in a car: belt off, window down, get out, climb on the roof. If the window will not open, break a side window at its corner.
+- After: treat flood water as sewage and chemicals. Throw out food it touched.
+# Lightning
+- If thunder follows lightning by less than 30 seconds, get into a building or car. Wait 30 minutes after the last thunder.
+- In the open: avoid trees, ridges, water and metal. Crouch on your feet, feet together. Do not lie down.
+$ storm
+
+@ wildfire | Dangers | Fire at home or wildfire | smoke burning evacuate
+= Get out low and early. Things can be replaced.
+# At home
++ Shout. Crawl under the smoke. Feel doors with the back of your hand: if hot, do not open.
++ Close doors behind you. Never use a lift. Do not go back.
++ Trapped: close the door, seal gaps with wet cloth, wave from the window.
+- Pan fire: heat off, lid on. Never use water on burning oil. For electrical fires, cut the power first.
+# Wildfire
++ Leave as soon as you are told, or sooner. Drive with lights on, windows and vents closed.
++ Wear cotton or wool, long sleeves, strong shoes, and a mask or damp cloth.
++ On foot: go downhill, away from the smoke, to bare, burnt or ploughed ground or open water. Never uphill.
++ Caught in a car: park clear of plants, close it up, lie below the windows under a wool blanket until it passes.
++ Caught at home: close everything, fill baths and sinks, stay in the room furthest from the fire, and leave when it has passed.
+
+@ tools-knots | Making and mending | Three knots and useful repairs | rope tie tape fix
+= Three knots cover almost everything.
+# Bowline: a loop that will not slip, for lifting or tying on
++ Make a small loop, with the long side of the rope underneath.
++ Bring the end up through the loop, around behind the long side, and back down through the loop.
++ Hold the end and pull the long side tight.
+# Clove hitch: fix to a post
++ Go round the post once and cross over the rope.
++ Go round again and tuck the end under that last turn. Pull tight.
+# Trucker's hitch: pull a line very tight
++ Tie one end to something solid. Make a small slip loop partway along the rope.
++ Pass the free end round the second anchor, up through the loop, and pull down hard.
++ Pinch it, then tie two half hitches.
+# Repairs
+- Burst pipe: turn off the mains, then wrap rubber (a cut glove or inner tube) round it and clamp with hose clips or wire.
+- Tape fixes shoes, hoses, tents, blisters and splints. Wrap some round a bottle to carry it.
+- Broken window: plastic sheet or cardboard, battens and tape on the inside.
+
+@ homemains | Making and mending | Turn off gas, water and power | mains valve stopcock fuse
+= Find these three today and show everyone at home.
+- Water: main valve, often under the sink, by the meter or in a hall cupboard. Turn clockwise.
+- Electricity: consumer unit near the front door. Switch off each circuit, then the main switch.
+- Gas: valve by the meter, or on the bottle. Turn it until the lever is across the pipe.
+! Once gas is off after a leak, let a professional turn it back on.
+- When water comes back, run the taps until clear, and boil it until you hear it is safe.
+- When power comes back, switch on one circuit at a time.
