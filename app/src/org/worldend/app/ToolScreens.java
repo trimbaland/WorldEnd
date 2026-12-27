@@ -188,7 +188,7 @@ final class ToolScreens {
             a.onLeave = new Runnable() { public void run() { a.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED); } };
             final TextView t = new TextView(a) {
                 @Override protected void onMeasure(int w, int h) {
-                    int width = View.MeasureSpec.getSize(w), height = a.page.getRootView().getHeight() - ui.px(100);
+                    int width = View.MeasureSpec.getSize(w), height = getResources().getDisplayMetrics().heightPixels - ui.px(110);
                     float hi = height, lo = ui.px(24);
                     int free = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
                     String[] words = getText().toString().split("\\s+");
@@ -409,8 +409,9 @@ final class ToolScreens {
         tick.run();
     }
 
+    /** Dated by the phone's clock, not the satellite's, because every age shown is worked out from the phone's clock. */
     private void save(Location x) {
-        a.put("here", String.format(Locale.US, "%.5f,%.5f,%d,%d,%s", x.getLatitude(), x.getLongitude(), x.getTime(), Math.round(x.getAccuracy()),
+        a.put("here", String.format(Locale.US, "%.5f,%.5f,%d,%d,%s", x.getLatitude(), x.getLongitude(), System.currentTimeMillis(), Math.round(x.getAccuracy()),
                 x.hasAltitude() ? String.valueOf(Math.round(x.getAltitude())) : "x"));
     }
 

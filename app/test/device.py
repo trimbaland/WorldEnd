@@ -79,7 +79,12 @@ go('t:supplies'); tap('Add an item'); tap('Rice'); type_in('Beans'); sh('input k
 go('t:rations'); shot('20-days-left')
 for r in 'battery storm timelog medical people notes check-kit backup share morse torch sign'.split():
     go('t:' + r); shot('30-' + r); want('Back')
-go('t:sign'); tap('Show it'); time.sleep(3); shot('31-sign-big'); assert 'Ready-made' not in seen(), 'sign closed itself'; sh('input keyevent 4'); time.sleep(3); want('Big sign')
+go('t:sign'); tap('Show it'); time.sleep(3); shot('31-sign-big')
+sign = [n for n in nodes() if n[0] == 'NEED HELP']
+size = sorted(map(int, re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]))
+assert sign and 'Ready-made' not in seen(), 'sign closed itself'
+print('sign', sign[0][2], 'on', size); assert sign[0][2][3] < size[0] - 40, 'sign runs off the bottom'
+time.sleep(0); sh('input keyevent 4'); time.sleep(3); want('Big sign')
 go('t:timelog'); tap('Tourniquet on'); want('Recorded', 'just now'); shot('32-log')
 go('plan'); want('Medical card', 'Get ready'); shot('33-plan')
 go('g:water-safe'); shot('34-water')

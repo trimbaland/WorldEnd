@@ -120,7 +120,7 @@ public final class MainActivity extends Activity {
         Window w = getWindow();
         w.getDecorView().setBackgroundColor(ui.bg);
         w.setStatusBarColor(ui.bg);
-        w.setNavigationBarColor(ui.bg);
+        w.setNavigationBarColor(Build.VERSION.SDK_INT < 26 ? Color.BLACK : ui.bg); // older phones cannot draw dark buttons
         w.getDecorView().setSystemUiVisibility(ui.mode == Ui.DAY ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10 : 0);
         root = ui.column();
         root.setBackgroundColor(ui.bg);
