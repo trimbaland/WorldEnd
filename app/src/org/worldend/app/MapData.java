@@ -43,6 +43,8 @@ final class MapData {
         double lat, lon;
         double metres; // set by nearest() and find()
         private String key, names; // made on the first search
+        /** Kind e is the hospitals that take emergencies, which are also kind h. */
+        boolean is(char k) { return k == 'e' ? kind == 'h' && (name.contains("(emergency)") || name.contains("A&E")) : kind == k; }
         String title() { return name.length() > 0 ? name : kindName(kind); }
     }
 
@@ -154,10 +156,11 @@ final class MapData {
 
     static final String[][] USEFUL = {
         // mark on the map, name of the nearest one, kinds
-        {"w", "Drinking water tap"}, {"g", "Spring"}, {"h", "Hospital"}, {"d", "Doctor or clinic"}, {"p", "Pharmacy"}, {"a", "Defibrillator"},
+        {"e", "Emergency hospital (A&E)"}, {"w", "Drinking water tap"}, {"g", "Spring"}, {"h", "Any hospital"}, {"d", "Doctor or clinic"}, {"p", "Pharmacy"}, {"a", "Defibrillator"},
         {"s", "Food shop"}, {"u", "Fuel"}, {"o", "Police"}, {"f", "Fire station"}, {"m", "Community hall"}, {"l", "Shelter"}, {"t", "Toilets"}, {"r", "Railway station"}, {"k", "Hilltop"}};
 
     static String kindName(char k) {
+        if (k == 'h') return "Hospital";
         for (String[] u : USEFUL) if (u[0].charAt(0) == k) return u[1];
         return k == 'S' ? "Street" : k == 'C' ? "City" : k == 'T' ? "Town" : k == 'V' ? "Village" : "Hamlet or district";
     }
@@ -181,7 +184,7 @@ final class MapData {
     /** The closest of one kind, closest first. */
     static List<Place> nearest(List<Place> all, char kind, double lat, double lon, int most) {
         List<Place> hits = new ArrayList<Place>();
-        for (Place p : all) if (p.kind == kind) { p.metres = Calc.metres(lat, lon, p.lat, p.lon); hits.add(p); }
+        for (Place p : all) if (p.is(kind)) { p.metres = Calc.metres(lat, lon, p.lat, p.lon); hits.add(p); }
         Collections.sort(hits, CLOSER);
         return new ArrayList<Place>(hits.subList(0, Math.min(most, hits.size())));
     }

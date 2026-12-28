@@ -25688,7 +25688,7 @@ h	Eltham Community Hospital	5144924	5367	Eltham
 h	Emergency Department	5138870	-10926	Croydon
 h	Epsom General Hospital (emergency)	5132513	-27345	Epsom
 h	Erith and District Hospital	5147699	16673	Erith
-h	Estuary View Medical Centre (emergency)	5134164	101321	Seasalter
+h	Estuary View Medical Centre	5134164	101321	Seasalter
 h	Evelina London Children's Hospital (emergency)	5149830	-11846	London
 h	Eye Hospital	5081876	-11764	Brighton
 h	Fareham Community Hospital	5087059	-127496	Park Gate
@@ -25706,7 +25706,7 @@ h	Goodmayes Hospital	5157738	11127	Ilford
 h	Gordon Hospital	5149216	-13598	City of Westminster
 h	Goring Hall Hospital	5081119	-43207	Goring-by-Sea
 h	Gosport War Memorial Hospital	5079333	-114810	Gosport
-h	Gosport War Memorial Minor Injuries Unit (emergency)	5079306	-114739	Gosport
+h	Gosport War Memorial Minor Injuries Unit	5079306	-114739	Gosport
 h	Gravesham Community Hospital	5144367	36543	Gravesend
 h	Grays Court Community Hospital	5153928	15806	Romford
 h	Great Ormond Street Hospital for Children	5152249	-12037	London
@@ -25723,7 +25723,7 @@ h	Hawkhurst Community Hospital	5104890	48842	Hawkhurst
 h	Hayes Priory	5137297	1486	Keston
 h	Headcorn Surgery	5117013	63392	Headcorn
 h	Heatherwood Hospital	5140805	-68641	Ascot
-h	Highgate Mental Health Centre (emergency)	5156668	-14253	Hampstead
+h	Highgate Mental Health Centre	5156668	-14253	Hampstead
 h	Hillingdon Hospital (emergency)	5152546	-46152	Colham Green
 h	Hollanden Park Hospital	5122025	24781	Hildenborough
 h	Holy Cross Hospital	5109054	-73728	Shottermill
@@ -25783,7 +25783,7 @@ h	Milford Hospital	5116778	-62506	Godalming
 h	Mill View Hospital	5084285	-19063	Portslade by Sea
 h	Millway Medical Practice	5161556	-24401	Edgware
 h	Molesey Community Hospital	5139735	-37231	Molesey
-h	Moorfields Eye Hospital (City Road campus) (emergency)	5152728	-9021	City of London
+h	Moorfields Eye Hospital (City Road campus)	5152728	-9021	City of London
 h	Moorfields Eye Unit	5138931	-10998	Croydon
 h	Moorfields at Hoxton	5153468	-8988	City of London
 h	Moorgreen Hospital	5092833	-132322	West End
@@ -25866,7 +25866,7 @@ h	Royal National ENT and Eastman Dental Hospitals	5152254	-13451	London
 h	Royal National Orthopaedic Hospital	5163161	-30900	Edgware
 h	Royal National Throat, Nose and Ear Hospital	5152925	-11925	City of London
 h	Royal South Hants Hospital	5091258	-139756	Southampton
-h	Royal South Hants Urgent Treatment Centre (emergency)	5091291	-139646	Southampton
+h	Royal South Hants Urgent Treatment Centre	5091291	-139646	Southampton
 h	Royal Surrey County Hospital (emergency)	5124120	-60880	Guildford
 h	Royal Sussex County Hospital (emergency)	5081924	-11888	Brighton
 h	Royal Sussex County Hospital (emergency)	5081954	-11689	Brighton
@@ -25906,7 +25906,7 @@ h	St James Hospital	5079618	-104545	Portsmouth
 h	St Mark's	5157593	-32003	Harrow
 h	St Mark's Hospital	5152566	-74399	Maidenhead
 h	St Mary's Hospital (emergency)	5151743	-17432	London
-h	St Mary’s NHS Treatment Centre (emergency)	5079928	-106194	Portsmouth
+h	St Mary’s NHS Treatment Centre	5079928	-106194	Portsmouth
 h	St Michael's Community Hospital	5166190	-8426	Enfield
 h	St Peter's Hospital (emergency)	5137668	-52695	Chertsey
 h	St Peter's Hospital A&E	5137710	-52680	Chertsey
@@ -25955,7 +25955,7 @@ h	Thornford Park	5138084	-125046	Thatcham
 h	Tolworth Hospital	5137950	-28921	Kingston upon Thames
 h	Tonbridge Cottage Hospital	5117906	27740	Tonbridge
 h	Tunbridge Wells Hospital at Pembury (emergency)	5114922	30786	Pembury
-h	Tunbridge Wells Nuffield Hospital (emergency)	5113143	27792	Royal Tunbridge Wells
+h	Tunbridge Wells Nuffield Hospital	5113143	27792	Royal Tunbridge Wells
 h	Tunica Diagnostics	5151455	-13001	London
 h	Uckfield Community Hospital	5096605	10580	Uckfield
 h	University College Hospital (emergency)	5152490	-13650	London

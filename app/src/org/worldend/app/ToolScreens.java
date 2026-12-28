@@ -624,7 +624,8 @@ final class ToolScreens {
         if (kind.length() == 1) {
             a.add(ui.head(MapData.kindName(kind.charAt(0))));
             a.add(ui.note(from));
-            if (kind.equals("h")) a.warning("This list includes clinics, private and specialist hospitals. For an emergency, go to a large general hospital.");
+            if (kind.equals("e")) a.add(ui.note("From map volunteers' notes. Phone 999, 112 or 111 first if you can."));
+            if (kind.equals("h")) a.warning("Many of these do not take emergencies. For those, go back and choose Emergency hospital.");
             a.add(ui.button("Show them on the map", new Kind(kind)));
             a.add(ui.gap(10));
             for (MapData.Place p : MapData.nearest(known, kind.charAt(0), la, lo, 20)) placeRow(a.page, p, la, lo);

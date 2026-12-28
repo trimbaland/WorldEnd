@@ -202,6 +202,7 @@ final class MapView extends View {
         }
         p.setStyle(Paint.Style.STROKE);
         for (int kind : LINES) {
+            if (kind == MapData.SECOND && zoom < 10 || kind == MapData.RIVER && zoom < 9) continue;
             float width;
             int c;
             double z = zoom;
@@ -277,7 +278,7 @@ final class MapView extends View {
         String order = "CTV";
         for (int i = 0; i < 3; i++) for (MapData.Place q : in) if (q.kind == order.charAt(i) && (i == 0 || i == 1 && zoom >= 8.7 || zoom >= 11.2))
             text(g, q.name, sx(q.lon, w), sy(q.lat, h), i == 0 ? 20 : i == 1 ? 17 : 15, u.strong, true, 0, false);
-        for (MapData.Place q : in) if (Character.isLowerCase(q.kind) && (q.kind == only || only == 0 && zoom >= (q.kind == 'h' ? 10.5 : 13.6))) mark(g, q, w, h);
+        for (MapData.Place q : in) if (Character.isLowerCase(q.kind) && (q.is(only) || only == 0 && zoom >= (q.kind == 'h' ? 10.5 : 13.6))) mark(g, q, w, h);
         if (zoom >= 13) for (MapData.Place q : in) if (q.kind == 'H') text(g, q.name, sx(q.lon, w), sy(q.lat, h), 13, u.text, false, 0, false);
         for (int pass = MapData.MOTORWAY; pass <= MapData.RIVER; pass++) {
             for (MapData.Tile q : tiles) {
@@ -314,14 +315,14 @@ final class MapView extends View {
     /** What a mark looks like: a letter in a ring. The key on the Find page spells them out. */
     static String letter(char kind) {
         switch (kind) {
-            case 'w': return "W"; case 'g': return "w"; case 'h': return "H"; case 'd': return "Dr"; case 'p': return "Ph"; case 'a': return "AED";
+            case 'e': return "A&E"; case 'w': return "W"; case 'g': return "w"; case 'h': return "H"; case 'd': return "Dr"; case 'p': return "Ph"; case 'a': return "AED";
             case 's': return "Sh"; case 'u': return "Fu"; case 'o': return "Po"; case 'f': return "Fi"; case 'm': return "Ha"; case 'l': return "Sr"; case 't': return "WC"; case 'r': return "Tr"; default: return "▲";
         }
     }
 
     private void mark(Canvas g, MapData.Place q, int w, int h) {
         float a = sx(q.lon, w), b = sy(q.lat, h);
-        String s = letter(q.kind);
+        String s = letter(q.is('e') ? 'e' : q.kind);
         t.setTypeface(u.bold);
         t.setTextSize(u.px(12));
         float half = t.measureText(s) / 2 + u.px(4), up = u.px(9);
@@ -339,7 +340,7 @@ final class MapView extends View {
         t.setStyle(Paint.Style.FILL);
         t.setColor(care ? u.bg : u.strong);
         g.drawText(s, a, b + u.px(4.3f), t);
-        if (zoom >= 15.4 || only == q.kind && zoom >= 11) text(g, q.name, a, b + u.px(20), 13, u.strong, false, 0, false);
+        if (zoom >= 15.4 || q.is(only) && zoom >= 10) text(g, q.name, a, b + u.px(20), 13, u.strong, false, 0, false);
     }
 
     /** Writes a name with a dark edge, unless something is already there. */

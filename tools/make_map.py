@@ -11,7 +11,7 @@ map.bin, big-endian:  "WEM1", centre lat and lon (double), detail box S W N E (4
 then per tile: zoom (byte), x, y, offset, length (ints), then the tiles. A tile is zlib data holding varints:
 the names it uses, then features. See encode() and MapData.java.
 """
-import argparse, collections, math, os, struct, sys, zlib
+import argparse, collections, math, os, re, struct, sys, zlib
 import numpy as np
 import osmium
 import shapely
@@ -88,6 +88,8 @@ def point_kind(t):
 def n_spring(t): return t.get('natural') == 'spring'
 
 
+# Tagged as emergency departments by some volunteers, but not places to take a serious injury
+NOT_EMERGENCY = re.compile('Nuffield|Minor Injur|Urgent Treatment|Treatment Centre|Mental Health|Eye Hospital|War Memorial|Medical Centre')
 WIDE_POINTS = set('CTVhr')
 
 
@@ -257,7 +259,7 @@ def write_places(r, path):
         if any(metres((la, lo), q) < 120 for q in kept[k, name]): continue
         if k in 'CTVH' and not name: continue
         kept[k, name].append((la, lo))
-        rows.append((k, name + (' (emergency)' if er and k == 'h' and 'A&E' not in name else ''), la, lo, '' if k in 'CTV' else near(la, lo)))
+        rows.append((k, name + (' (emergency)' if er and k == 'h' and 'A&E' not in name and not NOT_EMERGENCY.search(name) else ''), la, lo, '' if k in 'CTV' else near(la, lo)))
     by = collections.defaultdict(list)
     w, s, e, n = r.detail
     for name, g in r.streets:
