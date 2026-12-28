@@ -47,6 +47,12 @@ def type_in(s): sh("input text '" + s.replace(' ', '%s') + "'"); time.sleep(0.5)
 
 # A cold emulator's home screen often freezes, and Android's pop-up about it would catch the taps meant for this app
 sh('settings put global hide_error_dialogs 1')
+for _ in range(40):  # let it finish starting
+    if float(sh('cat /proc/loadavg').split()[0]) < 3: break
+    time.sleep(5)
+print('load', sh('cat /proc/loadavg').strip())
+def frozen(): return [l[-160:] for l in adb('logcat', '-d', '-b', 'events').splitlines() if 'input_focus' in l and 'Not Responding' in l][-3:]
+import atexit; atexit.register(lambda: print('other apps frozen over this one:', frozen()))
 adb('install', '-r', apk, check=True)
 sh(f'pm clear {PKG}'); sh('settings put global window_animation_scale 0'); adb('logcat', '-c')
 adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable')
