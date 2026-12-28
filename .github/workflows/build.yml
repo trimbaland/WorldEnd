@@ -1,7 +1,7 @@
 name: Build and test
 on:
   push:
-    branches: [main]
+    branches: [map-test]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -16,7 +16,7 @@ jobs:
         include:
           - { api: 23, target: default, name: build, apk: build/WorldEnd.apk }
           - { api: 35, target: google_apis, name: build, apk: build/WorldEnd.apk }
-          # The signed file people install
+          - { api: 35, target: google_apis, name: bench, apk: app/test/old.apk }
           - { api: 23, target: default, name: release, apk: release/WorldEnd.apk }
           - { api: 35, target: google_apis, name: release, apk: release/WorldEnd.apk }
     steps:
