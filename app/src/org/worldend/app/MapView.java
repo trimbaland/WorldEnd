@@ -339,7 +339,7 @@ final class MapView extends View {
         t.setStyle(Paint.Style.FILL);
         t.setColor(care ? u.bg : u.strong);
         g.drawText(s, a, b + u.px(4.3f), t);
-        if (zoom >= 15.4 || only == q.kind && zoom >= 13) text(g, q.name, a, b + u.px(20), 13, u.strong, false, 0, false);
+        if (zoom >= 15.4 || only == q.kind && zoom >= 11) text(g, q.name, a, b + u.px(20), 13, u.strong, false, 0, false);
     }
 
     /** Writes a name with a dark edge, unless something is already there. */

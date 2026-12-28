@@ -517,6 +517,17 @@ final class ToolScreens {
         } else if (last.length == 3) v.look(Calc.signed(last[0]), Calc.signed(last[1]), Math.max(MapView.MIN, Math.min(MapView.MAX, Calc.signed(last[2]))));
         else if (me.length >= 5 && d.detailed(Calc.signed(me[0]), Calc.signed(me[1]))) v.look(Calc.signed(me[0]), Calc.signed(me[1]), 14);
         else v.look(d.lat, d.lon, 13.5);
+        if (v.only != 0) {
+            // Wide enough to show the nearest one
+            boolean real = me.length >= 5 && d.detailed(Calc.signed(me[0]), Calc.signed(me[1]));
+            double la = real ? Calc.signed(me[0]) : v.lat(), lo = real ? Calc.signed(me[1]) : v.lon();
+            List<MapData.Place> n = MapData.nearest(known, v.only, la, lo, 1);
+            if (!n.isEmpty()) {
+                double around = 40075017 * Math.cos(Math.toRadians(la)), dips = a.getResources().getDisplayMetrics().widthPixels / ui.dp;
+                double z = Math.log(0.38 * dips * around / (256 * Math.max(200, n.get(0).metres))) / Math.log(2);
+                v.look(la, lo, Math.max(MapView.MIN, Math.min(15, z)));
+            }
+        }
         showMe(v);
 
         LinearLayout all = ui.column();
