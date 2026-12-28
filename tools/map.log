@@ -1,0 +1,19 @@
+reading /tmp/osm/berkshire.osm.pbf
+9868 lines 17031 areas 242 points 1 skipped
+reading /tmp/osm/east-sussex.osm.pbf
+13878 lines 24729 areas 500 points 1 skipped
+reading /tmp/osm/greater-london.osm.pbf
+72902 lines 56757 areas 1589 points 2 skipped
+reading /tmp/osm/hampshire.osm.pbf
+104537 lines 75166 areas 2498 points 2 skipped
+reading /tmp/osm/kent.osm.pbf
+118533 lines 94701 areas 3110 points 3 skipped
+reading /tmp/osm/surrey.osm.pbf
+221311 lines 126959 areas 5658 points 6 skipped
+reading /tmp/osm/west-sussex.osm.pbf
+287790 lines 153281 areas 7238 points 6 skipped
+zoom 9: 17 tiles, 0.23 MB
+zoom 12: 81 tiles, 1.42 MB
+zoom 14: 1156 tiles, 5.92 MB
+map.bin 7.59 MB
+places {'C': 9, 'H': 881, 'S': 22248, 'T': 205, 'V': 1478, 'a': 470, 'd': 207, 'f': 38, 'g': 36, 'h': 421, 'k': 185, 'l': 122, 'm': 392, 'o': 18, 'p': 189, 'r': 1070, 's': 834, 't': 272, 'u': 191, 'w': 85}

@@ -56,7 +56,7 @@ public class Tests {
         ok(Arrays.equals(Calc.morseUnits("E T"), new int[]{1,-7,3}), "word gap " + Arrays.toString(Calc.morseUnits("E T")));
         ok(Arrays.equals(Calc.morseUnits("EE"), new int[]{1,-3,1}), "letter gap");
 
-        Guides g = Guides.read(new InputStreamReader(new FileInputStream(a[0]), "UTF-8"));
+        Guides g = Guides.read(new InputStreamReader(new FileInputStream(a[0] + "/guides.txt"), "UTF-8"));
         Set<String> tools = new HashSet<String>(Arrays.asList(Tools.IDS)), ids = new HashSet<String>();
         for (Guides.Guide x : g.all) {
             ok(ids.add(x.id), "duplicate id " + x.id); ok(x.summary.length() > 0, "no summary " + x.id); ok(x.lines.size() > 3, "thin " + x.id);
@@ -73,6 +73,33 @@ public class Tests {
             ok(in, "search '" + f[0] + "' should show " + f[1]);
         }
         ok(g.search("zzzqqq").isEmpty(), "no false hits");
+
+        // Map: open every tile, and check the data makes sense
+        final RandomAccessFile f = new RandomAccessFile(a[0] + "/map.bin", "r");
+        MapData d = new MapData(new MapData.Source() { public byte[] read(int at, int l) throws IOException { byte[] b = new byte[l]; f.seek(at); f.readFully(b); return b; } });
+        near(MapData.lat(MapData.worldY(51.14)), 51.14, 1e-9, "latitude there and back"); near(MapData.lon(MapData.worldX(-0.48)), -0.48, 1e-9, "longitude there and back");
+        ok(d.detailed(d.lat, d.lon), "centre is inside the detail");
+        long pieces = 0;
+        for (long k : d.keys()) {
+            int z = (int) (k >> 48), x = (int) (k >> 24 & 0xffffff), y = (int) (k & 0xffffff);
+            MapData.Tile t = d.tile(z, x, y);
+            for (float[] l : t.lines) if (l != null) { pieces += l.length / 4; for (float v : l) ok(v >= -20 && v <= 4116, "line outside its tile"); }
+            for (List<float[]> rs : t.rings) if (rs != null) for (float[] r : rs) { ok(r.length >= 6, "ring too short"); for (float v : r) ok(v >= -20 && v <= 4116, "area outside its tile"); }
+        }
+        // No holes in the detail
+        for (int z = 12; z <= 14; z += 2) { double w = 1 << z;
+            for (int x = (int) (MapData.worldX(d.west) * w); x <= (int) (MapData.worldX(d.east) * w); x++) for (int y = (int) (MapData.worldY(d.north) * w); y <= (int) (MapData.worldY(d.south) * w); y++)
+                ok(d.has(z, x, y), "missing tile " + z + "/" + x + "/" + y); }
+        List<MapData.Place> ps = MapData.places(new InputStreamReader(new FileInputStream(a[0] + "/places.txt"), "UTF-8"));
+        for (char k : "ehpswS".toCharArray()) ok(MapData.nearest(ps, k, d.lat, d.lon, 1).size() == 1, "has a place of kind " + k);
+        List<MapData.Place> hit = MapData.find(ps, "cranleigh", 51.0, -0.4, 5);
+        ok(hit.size() > 0 && Calc.metres(hit.get(0).lat, hit.get(0).lon, 51.1411, -0.4836) < 2500, "finds Cranleigh");
+        String[][] look = {{"high street cranleigh", "High Street"}, {"knowle lane", "Knowle Lane"}, {"royal surrey", "Royal Surrey County Hospital (emergency)"}, {"st peters hospital", "St Peter's Hospital"}, {"guildford", "Guildford"}, {"horsham", "Horsham"}};
+        for (String[] w : look) { List<MapData.Place> g2 = MapData.find(ps, w[0], 51.1408, -0.4866, 5); ok(g2.size() > 0 && g2.get(0).name.startsWith(w[1]), "find " + w[0] + " gave " + (g2.isEmpty() ? "nothing" : g2.get(0).name)); }
+        List<MapData.Place> hs = MapData.nearest(ps, 'h', d.lat, d.lon, 99);
+        ok(MapData.nearest(ps, 'e', d.lat, d.lon, 1).get(0).name.startsWith("Royal Surrey County Hospital"), "nearest A&E to Cranleigh");
+        for (int i = 1; i < hs.size(); i++) ok(hs.get(i - 1).metres <= hs.get(i).metres, "nearest first");
+        System.out.println(d.size() + " map tiles, " + pieces + " line pieces, " + ps.size() + " places, " + new File(a[0] + "/map.bin").length() / 1024 + " KB");
         System.out.println(n + " checks passed, " + g.all.size() + " guides");
     }
 }

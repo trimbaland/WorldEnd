@@ -63,6 +63,7 @@ final class ToolScreens {
         else if (id.equals("sign")) sign();
         else if (id.equals("compass")) compass(arg);
         else if (id.equals("position")) position();
+        else if (id.equals("find")) find(arg);
         else if (id.equals("place")) place((int) Calc.parse(arg));
         else if (id.equals("sun")) sun();
         else if (id.equals("cpr")) cpr();
@@ -300,7 +301,7 @@ final class ToolScreens {
 
     private String fixAge() {
         String[] p = a.get("here").split(",");
-        return p.length < 3 ? "Using Madrid as your position. Get a fix first." : "From your position " + ago(Long.parseLong(p[2])) + ".";
+        return p.length < 3 ? "Using " + a.guess() + " as your position. Get a fix first." : "From your position " + ago(Long.parseLong(p[2])) + ".";
     }
 
     private void position() {
@@ -317,10 +318,15 @@ final class ToolScreens {
         } else a.add(ui.para("Go outside or to a window with a clear view of the sky. The first fix with no internet can take several minutes."));
         final TextView status = ui.para("");
         final TextView get = ui.button(p.length >= 5 ? "Update my position" : "Get my position", null);
-        ui.tap(get, new Go() { void go() { locate(get, status); } });
+        final Gps gps = new Gps() {
+            void say(String t) { status.setText(t); }
+            void begin() { get.setText("Looking for satellites"); }
+            void end() { a.refresh(); }
+        };
+        ui.tap(get, new Go() { void go() { locate(gps); } });
         a.add(get);
         a.add(status);
-        if (locateNow) { locateNow = false; locate(get, status); }
+        if (locateNow) { locateNow = false; locate(gps); }
 
         a.add(ui.head("Saved places"));
         JSONArray l = a.list("places");
@@ -337,7 +343,8 @@ final class ToolScreens {
         else a.add(ui.para("Save home, your meeting point, and water. Then the compass can point you to them."));
         a.add(ui.gap(10));
         final EditText name = ui.field("Name, such as Home", "", false, false);
-        final EditText at = ui.field("Latitude, longitude", p.length >= 2 ? p[0] + ", " + p[1] : "", false, false);
+        final EditText at = ui.field("Latitude, longitude", spot != null ? spot : p.length >= 2 ? p[0] + ", " + p[1] : "", false, false);
+        spot = null;
         at.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         a.add((View) name);
         a.add(ui.gap(8));
@@ -364,49 +371,73 @@ final class ToolScreens {
         else a.say("Without permission the app cannot use GPS. You can still type a position.");
     }
 
-    private void locate(final TextView get, final TextView status) {
+    private static abstract class Gps {
+        abstract void say(String t);
+        void begin() { }
+        void fix() { }
+        abstract void end();
+    }
+
+    private boolean locating;
+
+    /** Runs GPS until the fix is good, then stops it. */
+    private void locate(final Gps gps) {
         if (a.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             a.requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 1);
             return;
         }
         final LocationManager lm = (LocationManager) a.getSystemService(Context.LOCATION_SERVICE);
-        if (lm.getProvider(LocationManager.GPS_PROVIDER) == null) { status.setText("This phone has no GPS."); return; }
+        if (lm.getProvider(LocationManager.GPS_PROVIDER) == null) { gps.say("This phone has no GPS."); return; }
         if (!lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            status.setText("Location is off. Turn it on, come back, and try again.");
+            gps.say("Location is off. Turn it on, come back, and try again.");
             open(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
             return;
         }
-        if (a.onLeave != null) return;
-        get.setText("Looking for satellites");
+        if (locating) return;
+        locating = true;
+        gps.begin();
+        final Runnable before = a.onLeave;
         final long began = SystemClock.elapsedRealtime();
         a.stayAwake();
         a.busy = true;
         final Location[] best = new Location[1];
+        final Runnable[] tick = new Runnable[1];
         final LocationListener l = new LocationListener() {
+            void finish() { stopGps(lm, this, tick[0], before); gps.end(); }
             @Override public void onLocationChanged(Location x) {
                 if (best[0] == null || x.getAccuracy() <= best[0].getAccuracy()) best[0] = x;
-                status.setText("Good to " + Math.round(best[0].getAccuracy()) + " m, still improving");
+                gps.say("Good to " + Math.round(best[0].getAccuracy()) + " m, still improving");
                 save(best[0]);
-                if (best[0].getAccuracy() <= 12 || SystemClock.elapsedRealtime() - began > 60000) a.refresh();
+                gps.fix();
+                if (best[0].getAccuracy() <= 12 || SystemClock.elapsedRealtime() - began > 60000) finish();
             }
             @Override public void onStatusChanged(String s, int i, Bundle b) { }
             @Override public void onProviderEnabled(String s) { }
             @Override public void onProviderDisabled(String s) { }
         };
-        final Runnable tick = new Runnable() { public void run() {
+        tick[0] = new Runnable() { public void run() {
             long t = SystemClock.elapsedRealtime() - began;
             if (t > 480000 || (best[0] != null && t > 90000)) {
-                a.refresh();
+                stopGps(lm, l, this, before);
+                gps.end();
                 if (best[0] == null) a.say("No fix after 8 minutes. Try again in the open, away from tall buildings.");
                 return;
             }
-            if (best[0] == null) status.setText("Searching for " + Calc.span(t) + ". Keep this page open. GPS stops by itself.");
+            if (best[0] == null) gps.say("Searching for " + Calc.span(t) + ". Keep this page open. GPS stops by itself.");
             a.main.postDelayed(this, 10000);
         } };
-        a.onLeave = new Runnable() { public void run() { lm.removeUpdates(l); a.main.removeCallbacks(tick); } };
+        a.onLeave = new Runnable() { public void run() { stopGps(lm, l, tick[0], null); if (before != null) before.run(); } };
         try { lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, l); }
-        catch (SecurityException e) { a.refresh(); return; }
-        tick.run();
+        catch (SecurityException e) { stopGps(lm, l, tick[0], before); gps.end(); return; }
+        tick[0].run();
+    }
+
+    private void stopGps(LocationManager lm, LocationListener l, Runnable tick, Runnable before) {
+        lm.removeUpdates(l);
+        a.main.removeCallbacks(tick);
+        locating = false;
+        a.onLeave = before;
+        a.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
     /** Dated by the phone's clock, not the satellite's, because every age shown is worked out from the phone's clock. */
@@ -431,9 +462,215 @@ final class ToolScreens {
             a.add(ui.note(fixAge()));
         }
         a.add(ui.gap(8));
-        a.add(ui.button("Point me there", new Go() { void go() { a.open("t:compass:" + i); } }));
+        a.add(ui.across(
+            ui.button("Point me there", new Go() { void go() { a.open("t:compass:" + i); } }),
+            ui.button("Show on map", onMap(la, lo, o.optString("n")))));
         a.add(ui.gap(12));
         a.add(a.confirm("Delete this place", new Go() { void go() { l.remove(i); a.put("places", l.toString()); a.back(); } }));
+    }
+
+    // ---- Map ----
+
+    private MapData map;
+    private List<MapData.Place> known;
+    /** A spot picked on the map, on its way to the Save place form. */
+    private String spot;
+
+    private MapData map() {
+        if (map != null) return map;
+        try {
+            final android.content.res.AssetFileDescriptor f = a.getAssets().openFd("map.bin");
+            final java.nio.channels.FileChannel c = new java.io.FileInputStream(f.getFileDescriptor()).getChannel();
+            map = new MapData(new MapData.Source() {
+                final android.content.res.AssetFileDescriptor keep = f; // closing it would close the channel
+                @Override public byte[] read(int at, int n) throws java.io.IOException {
+                    java.nio.ByteBuffer b = java.nio.ByteBuffer.allocate(n);
+                    while (b.hasRemaining()) if (c.read(b, keep.getStartOffset() + at + b.position()) < 0) throw new java.io.EOFException();
+                    return b.array();
+                }
+            });
+            known = MapData.places(new java.io.InputStreamReader(a.getAssets().open("places.txt"), "UTF-8"));
+        } catch (java.io.IOException e) { throw new IllegalStateException(e); }
+        return map;
+    }
+
+    private Go onMap(final double la, final double lo, final String name) {
+        return new Go() { void go() { a.open(String.format(Locale.US, "t:map:%.5f,%.5f,%s", la, lo, name)); } };
+    }
+
+    /** arg is empty, one kind of place such as "w", or "lat,lon,name". */
+    View mapPage(String arg) {
+        final MapData d = map();
+        final MapView v = new MapView(ui, d, known);
+        String[] spotted = arg.length() > 1 ? arg.split(",", 3) : null;
+        if (arg.length() == 1) v.only = arg.charAt(0);
+        JSONArray saved = a.list("places");
+        for (int i = 0; i < saved.length(); i++) { JSONObject o = saved.optJSONObject(i); v.marks.add(mark(o.optString("n"), o.optDouble("lat"), o.optDouble("lon"))); }
+        final String[] me = a.get("here").split(",");
+        String[] last = a.get("map").split(",");
+        if (spotted != null && spotted.length == 3) {
+            double la = Calc.signed(spotted[0]), lo = Calc.signed(spotted[1]);
+            boolean had = false;
+            for (MapData.Place m : v.marks) had |= Calc.metres(la, lo, m.lat, m.lon) < 5;
+            if (!had) v.marks.add(0, mark(spotted[2], la, lo));
+            v.look(la, lo, 15);
+        } else if (last.length == 3) v.look(Calc.signed(last[0]), Calc.signed(last[1]), Math.max(MapView.MIN, Math.min(MapView.MAX, Calc.signed(last[2]))));
+        else if (me.length >= 5 && d.detailed(Calc.signed(me[0]), Calc.signed(me[1]))) v.look(Calc.signed(me[0]), Calc.signed(me[1]), 14);
+        else v.look(d.lat, d.lon, 13.5);
+        if (v.only != 0) {
+            // Wide enough to show the nearest one
+            boolean real = me.length >= 5 && d.detailed(Calc.signed(me[0]), Calc.signed(me[1]));
+            double la = real ? Calc.signed(me[0]) : v.lat(), lo = real ? Calc.signed(me[1]) : v.lon();
+            List<MapData.Place> n = MapData.nearest(known, v.only, la, lo, 1);
+            if (!n.isEmpty()) {
+                double around = 40075017 * Math.cos(Math.toRadians(la)), dips = a.getResources().getDisplayMetrics().widthPixels / ui.dp;
+                double z = Math.log(0.38 * dips * around / (256 * Math.max(200, n.get(0).metres))) / Math.log(2);
+                v.look(la, lo, Math.max(MapView.MIN, Math.min(15, z)));
+            }
+        }
+        showMe(v);
+
+        LinearLayout all = ui.column();
+        android.widget.FrameLayout box = new android.widget.FrameLayout(a);
+        box.addView(v, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        v.setContentDescription("Map. Use Find a place for a list you can read aloud.");
+        TextView back = square("Back", new Go() { void go() { a.back(); } });
+        box.addView(back, at(Gravity.TOP | Gravity.START, 84, 10));
+        TextView in = square("+", new Go() { void go() { v.zoomBy(1, v.getWidth() / 2f, v.getHeight() / 2f); } });
+        TextView out = square("\u2212", new Go() { void go() { v.zoomBy(-1, v.getWidth() / 2f, v.getHeight() / 2f); } });
+        in.setContentDescription("Zoom in");
+        out.setContentDescription("Zoom out");
+        in.setTextSize(26);
+        out.setTextSize(26);
+        android.widget.FrameLayout.LayoutParams up = at(Gravity.BOTTOM | Gravity.END, 52, 10);
+        up.bottomMargin = ui.px(72);
+        box.addView(in, up);
+        box.addView(out, at(Gravity.BOTTOM | Gravity.END, 52, 10));
+        TextView credit = ui.label("© OpenStreetMap contributors", 11, ui.dim, false);
+        credit.setBackgroundColor(ui.bg);
+        ui.pad(credit, 4, 1, 4, 1);
+        box.addView(credit, new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.START));
+        all.addView(box, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        final TextView info = ui.label("", 15, ui.text, false);
+        info.setMinLines(2);
+        ui.pad(info, 14, 6, 14, 2);
+        all.addView(info);
+        final String gpsText[] = {""};
+        v.moved = new Runnable() { public void run() {
+            double la = v.lat(), lo = v.lon();
+            String[] h = a.get("here").split(",");
+            String s = String.format(Locale.US, "Middle: %.5f, %.5f", la, lo);
+            if (h.length >= 5) {
+                double hla = Calc.signed(h[0]), hlo = Calc.signed(h[1]), m = Calc.metres(hla, hlo, la, lo);
+                s += m < 20 ? ", where you are" : ", " + Calc.distance(m) + " " + Calc.compassPoint(Calc.bearing(hla, hlo, la, lo)) + " of you";
+            }
+            info.setText(s + "\n" + (gpsText[0].length() > 0 ? gpsText[0] : !d.detailed(la, lo) ? "Main roads only out here" : h.length >= 5 ? "Your position: " + ago(Long.parseLong(h[2])) : "Tap Me to find where you are"));
+        } };
+        final Gps gps = new Gps() {
+            boolean first = true;
+            void say(String t) { gpsText[0] = t; v.moved.run(); }
+            void begin() { first = true; }
+            void fix() { showMe(v); if (first) { first = false; centreOnMe(v); } }
+            void end() { gpsText[0] = ""; showMe(v); v.moved.run(); }
+        };
+        TextView mine = ui.button("Me", new Go() { void go() { centreOnMe(v); locate(gps); } });
+        TextView find = ui.button("Find", new Go() { void go() { a.open("t:find"); } });
+        TextView keep = ui.button("Save spot", new Go() { void go() { spot = String.format(Locale.US, "%.5f, %.5f", v.lat(), v.lon()); a.open("t:position"); } });
+        for (TextView b : new TextView[]{mine, find, keep}) { b.setTextSize(16); ui.pad(b, 4, 6, 4, 6); b.setMinHeight(ui.px(48)); b.setSingleLine(); }
+        LinearLayout r = ui.across(mine, find, keep);
+        ui.pad(r, 10, 4, 10, 8);
+        all.addView(r);
+        v.moved.run();
+        a.busy = true; // turning the phone only resizes the map
+        a.onLeave = new Runnable() { public void run() { a.put("map", String.format(Locale.US, "%.5f,%.5f,%.2f", v.lat(), v.lon(), v.zoom)); } };
+        if (locateNow) { locateNow = false; locate(gps); }
+        return all;
+    }
+
+    private TextView square(String s, Go go) { TextView t = ui.button(s, go); t.setTextSize(16); ui.pad(t, 2, 2, 2, 2); t.setMinHeight(ui.px(52)); return t; }
+
+    private android.widget.FrameLayout.LayoutParams at(int gravity, float width, float margin) {
+        android.widget.FrameLayout.LayoutParams p = new android.widget.FrameLayout.LayoutParams(ui.px(width), ui.px(52), gravity);
+        p.setMargins(ui.px(margin), ui.px(margin), ui.px(margin), ui.px(margin));
+        return p;
+    }
+
+    private static MapData.Place mark(String name, double la, double lo) { MapData.Place p = new MapData.Place(); p.kind = '*'; p.name = name; p.near = ""; p.lat = la; p.lon = lo; return p; }
+
+    private void showMe(MapView v) {
+        String[] h = a.get("here").split(",");
+        if (h.length < 5) return;
+        v.meX = MapData.worldX(Calc.signed(h[1]));
+        v.meY = MapData.worldY(Calc.signed(h[0]));
+        v.meMetres = (float) Calc.parse(h[3]);
+        v.redraw();
+    }
+
+    private void centreOnMe(MapView v) {
+        String[] h = a.get("here").split(",");
+        if (h.length >= 5) v.look(Calc.signed(h[0]), Calc.signed(h[1]), Math.max(v.zoom, 14));
+    }
+
+    private String finding = "";
+
+    private void find(String kind) {
+        final MapData d = map();
+        double[] h = a.here();
+        String[] last = a.get("map").split(",");
+        boolean real = a.get("here").length() > 0 && h != null && d.detailed(h[0], h[1]);
+        final double la = real ? h[0] : last.length == 3 ? Calc.signed(last[0]) : d.lat, lo = real ? h[1] : last.length == 3 ? Calc.signed(last[1]) : d.lon;
+        String from = real ? "Distances are from your position. " + fixAge().replace("From your position ", "It was taken ") : "Distances are from the middle of the map. Get your position for your own.";
+        if (kind.length() == 1) {
+            a.add(ui.head(MapData.kindName(kind.charAt(0))));
+            a.add(ui.note(from));
+            if (kind.equals("e")) a.add(ui.note("From map volunteers' notes. Phone 999, 112 or 111 first if you can."));
+            if (kind.equals("h")) a.warning("Many of these do not take emergencies. For those, go back and choose Emergency hospital.");
+            a.add(ui.button("Show them on the map", new Kind(kind)));
+            a.add(ui.gap(10));
+            for (MapData.Place p : MapData.nearest(known, kind.charAt(0), la, lo, 20)) placeRow(a.page, p, la, lo);
+            return;
+        }
+        final LinearLayout list = ui.column();
+        final EditText q = ui.field("Street, village or place", finding, false, false);
+        q.setSingleLine();
+        a.add((View) q);
+        a.add(list);
+        final LinearLayout kinds = ui.column();
+        a.add(kinds);
+        final Runnable work = new Runnable() { public void run() {
+            list.removeAllViews();
+            boolean asked = finding.trim().length() > 1;
+            kinds.setVisibility(asked ? View.GONE : View.VISIBLE);
+            if (!asked) return;
+            list.addView(ui.gap(10));
+            List<MapData.Place> hits = MapData.find(known, finding, la, lo, 25);
+            if (hits.isEmpty()) list.addView(ui.para("Nothing on the map has that name. Try only the first word."));
+            for (MapData.Place p : hits) placeRow(list, p, la, lo);
+        } };
+        q.addTextChangedListener(new MainActivity.Watch() { void changed(String s) { finding = s; work.run(); } });
+        kinds.addView(ui.head("Nearest"));
+        kinds.addView(ui.note(from));
+        for (final String[] u : MapData.USEFUL) {
+            List<MapData.Place> n = MapData.nearest(known, u[0].charAt(0), la, lo, 1);
+            if (n.isEmpty()) continue;
+            MapData.Place p = n.get(0);
+            kinds.addView(ui.rule());
+            kinds.addView(ui.row(u[1] + "  [" + MapView.letter(u[0].charAt(0)) + "]", (p.name.length() > 0 ? p.name + ", " : "") + Calc.distance(p.metres) + " " + Calc.compassPoint(Calc.bearing(la, lo, p.lat, p.lon)),
+                    new Go() { void go() { a.open("t:find:" + u[0]); } }));
+        }
+        kinds.addView(ui.rule());
+        kinds.addView(ui.note("The letters in brackets are the marks on the map. Shops, taps and opening hours may have changed since the map was made."));
+        work.run();
+    }
+
+    private final class Kind extends MainActivity.Go { final String k; Kind(String k) { this.k = k; } void go() { a.open("t:map:" + k); } }
+
+    private void placeRow(LinearLayout to, MapData.Place p, double la, double lo) {
+        String where = Calc.distance(p.metres) + " " + Calc.compassPoint(Calc.bearing(la, lo, p.lat, p.lon));
+        String what = p.name.length() > 0 ? MapData.kindName(p.kind) + (p.near.length() > 0 && !p.near.equals(p.name) ? " near " + p.near : "") + ", " : p.near.length() > 0 ? "near " + p.near + ", " : "";
+        to.addView(ui.rule());
+        to.addView(ui.row(p.title(), what + where, onMap(p.lat, p.lon, p.title())));
     }
 
     private void sun() {
@@ -452,7 +689,7 @@ final class ToolScreens {
         pair("Sun now", p[1] > 0 ? Math.round(p[0]) + "° " + Calc.compassPoint(p[0]) : "Below the horizon", p[1] > 0 ? Math.round(p[1]) + "° high" : "");
         double age = Calc.moonAge(now);
         pair("Moon", Calc.moonName(age), Calc.moonLit(age) + "% lit");
-        a.add(ui.note(a.get("here").length() == 0 ? "Worked out for Madrid. Get your position for exact times." : "Worked out on the phone for your last position. Hills change what you see."));
+        a.add(ui.note(a.get("here").length() == 0 ? "Worked out for " + a.guess() + ". Get your position for exact times." : "Worked out on the phone for your last position. Hills change what you see."));
         a.add(ui.head("Next days"));
         for (int i = 1; i <= 7; i++) {
             Calc.SunDay d = Calc.sunDay(s.noon + i * Calc.DAY, h[0], h[1]);
@@ -838,7 +1075,7 @@ final class ToolScreens {
 
     private static final String[][] KIT = {
         // key, what to do. Keys are saved, so never reuse one.
-        {"map", "Download your region in an offline map app, such as Organic Maps"},
+        {"map", "Going beyond the built-in map? Download that region in an offline map app, such as Organic Maps"},
         {"pos", "Save home and your meeting place in Position and places"},
         {"code", "Agree a family code word, face to face"},
         {"meet", "Agree two meeting places"},
@@ -895,7 +1132,7 @@ final class ToolScreens {
         JSONObject o = new JSONObject();
         try {
             o.put("app", "worldend");
-            for (Map.Entry<String, ?> e : a.store.getAll().entrySet()) if (!e.getKey().equals("bat")) o.put(e.getKey(), String.valueOf(e.getValue()));
+            for (Map.Entry<String, ?> e : a.store.getAll().entrySet()) if (!e.getKey().equals("bat") && !e.getKey().equals("map")) o.put(e.getKey(), String.valueOf(e.getValue()));
         } catch (JSONException e) { throw new IllegalStateException(e); }
         return o.toString();
     }

@@ -151,6 +151,9 @@ final class Calc {
         catch (NumberFormatException e) { return 0; }
     }
 
+    /** Reads a stored number that may be below zero. */
+    static double signed(String s) { try { return Double.parseDouble(s.trim()); } catch (NumberFormatException e) { return 0; } }
+
     // ---- Morse ----
 
     private static final String[] MORSE = {

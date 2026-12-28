@@ -10,6 +10,8 @@ final class Tools {
         {"sos", "SOS signal", "Light and signals", "Flash and whistle, repeating"},
         {"morse", "Morse message", "Light and signals", "Send any words by light or sound"},
         {"sign", "Big sign", "Light and signals", "Large words to hold up"},
+        {"map", "Map", "Finding the way", "Cranleigh and 25 km around, no internet needed"},
+        {"find", "Find a place", "Finding the way", "Nearest water, hospital or pharmacy, and any street"},
         {"compass", "Compass", "Finding the way", "Points to true north or a saved place"},
         {"position", "Position and places", "Finding the way", "GPS works with no signal or internet"},
         {"sun", "Sun and moon", "Finding the way", "Sunrise, sunset, moon, direction"},

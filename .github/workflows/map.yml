@@ -1,0 +1,40 @@
+name: Make the offline map
+# Fetches free OpenStreetMap county files from Geofabrik, turns them into the app's own small map, and saves it in the repository.
+# Run it by hand (Actions > Make the offline map > Run workflow) to refresh the map or move it somewhere else, then build a new release.
+on:
+  workflow_dispatch:
+    inputs:
+      lat: { description: Latitude of the middle, default: "51.1411" }
+      lon: { description: Longitude of the middle, default: "-0.4836" }
+      km: { description: Kilometres of detail around it, default: "25" }
+      regions: { description: Geofabrik regions, default: "surrey west-sussex hampshire east-sussex berkshire greater-london kent" }
+permissions:
+  contents: write
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LAT: ${{ inputs.lat || '51.1411' }}
+      LON: ${{ inputs.lon || '-0.4836' }}
+      KM: ${{ inputs.km || '25' }}
+      REGIONS: ${{ inputs.regions || 'surrey west-sussex hampshire east-sussex berkshire greater-london kent' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install osmium==4.4.0 shapely==2.2.0 numpy
+      - name: Download the counties
+        run: |
+          mkdir -p /tmp/osm
+          for r in $REGIONS; do
+            for base in europe/united-kingdom/england europe/great-britain/england; do
+              curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -o "/tmp/osm/$r.osm.pbf" "https://download.geofabrik.de/$base/$r-latest.osm.pbf" && break
+            done
+            test -s "/tmp/osm/$r.osm.pbf"
+          done
+          ls -l /tmp/osm
+      - run: python3 -u tools/make_map.py --lat="$LAT" --lon="$LON" --km="$KM" /tmp/osm/*.osm.pbf 2>&1 | tee /tmp/map.log
+      - run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          cp /tmp/map.log tools/map.log
+          git add app/assets/map.bin app/assets/places.txt tools/map.log
+          git commit -qm "Map from OpenStreetMap, $(date -u +%F)" && git push
