@@ -1,0 +1,6 @@
+0 app/test/old.apk {'start x5': [260], 'open map x3': [470], '13 small moves': [790], '13 big moves': [1920], 'notes': [230], 'pages': [120], 'now page 3 min': [20]}
+0 release/WorldEnd.apk {'start x5': [210], 'open map x3': [410], '13 small moves': [80], '13 big moves': [1140], 'notes': [210], 'pages': [120], 'now page 3 min': [0]}
+1 app/test/old.apk {'start x5': [260, 280], 'open map x3': [470, 430], '13 small moves': [790, 820], '13 big moves': [1920, 1920], 'notes': [230, 190], 'pages': [120, 110], 'now page 3 min': [20, 20]}
+1 release/WorldEnd.apk {'start x5': [210, 200], 'open map x3': [410, 420], '13 small moves': [80, 80], '13 big moves': [1140, 1070], 'notes': [210, 220], 'pages': [120, 110], 'now page 3 min': [0, 0]}
+2 app/test/old.apk {'start x5': [260, 280, 220], 'open map x3': [470, 430, 460], '13 small moves': [790, 820, 800], '13 big moves': [1920, 1920, 1950], 'notes': [230, 190, 210], 'pages': [120, 110, 110], 'now page 3 min': [20, 20, 20]}
+2 release/WorldEnd.apk {'start x5': [210, 200, 230], 'open map x3': [410, 420, 430], '13 small moves': [80, 80, 70], '13 big moves': [1140, 1070, 1200], 'notes': [210, 220, 190], 'pages': [120, 110, 120], 'now page 3 min': [0, 0, 0]}
