@@ -2,7 +2,7 @@
 """Drives the app on a connected phone or emulator, and checks what is on screen. Usage: device.py WorldEnd.apk shots/"""
 import sys, runpy
 if 'old.apk' in sys.argv[1]:
-    sys.argv = ['bench', 'app/test/old.apk', 'release/WorldEnd.apk']; runpy.run_path('app/test/bench.py', run_name='__main__'); sys.exit()
+    sys.argv = ['bench', 'app/test/old.apk', 'release/WorldEnd.apk']; runpy.run_path('app/test/bench2.py', run_name='__main__'); sys.exit()
 import os, re, subprocess, sys, time, html
 apk, shots = sys.argv[1], sys.argv[2]
 os.makedirs(shots, exist_ok=True)
