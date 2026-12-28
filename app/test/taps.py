@@ -49,8 +49,13 @@ def type_in(s): sh("input text '" + s.replace(' ', '%s') + "'"); time.sleep(0.5)
 adb('install', '-r', apk, check=True)
 sh('settings put global window_animation_scale 0'); sh('svc wifi disable'); sh('svc data disable')
 bad = 0
-for n in range(22):
-    sh(f'pm clear {PKG}'); adb('logcat', '-c'); go()
+sh('logcat -G 8M')
+import atexit
+def save():
+    open(f'{shots}/events.txt','wb').write(adb('logcat','-d','-b','events,main,system,crash','-v','threadtime',raw=True)[-6000000:])
+atexit.register(save)
+for n in range(5):
+    sh(f'pm clear {PKG}'); go()
     tap('Someone is hurt'); tap('Heavy bleeding'); sh('input keyevent 4'); time.sleep(.7); sh('input keyevent 4'); time.sleep(.7)
     tap('Start counting from today'); seen(); shot('x')
     a = sh('date +%T.%N').strip()[:12]
@@ -67,4 +72,4 @@ for n in range(22):
         print('\n'.join(l[:230] for l in lines if re.search(r'InputDisp|InputTrans|ViewRoot|Choreo|Skipped|WindowManager|ActivityTaskM|ANR|Displayed|' + PKG, l) and 'AccessibilityNode' not in l)[-3500:])
         print(sh('dumpsys window | grep -E "mCurrentFocus|mFocusedApp"'))
         time.sleep(3); print('later:', 'Start here' in seen())
-print('LOST', bad, 'of 22')
+print('LOST', bad, 'of 5')

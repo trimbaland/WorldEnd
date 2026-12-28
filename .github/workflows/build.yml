@@ -14,9 +14,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 35, target: google_apis, name: build, apk: build/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: build0, apk: build/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: build1, apk: build/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: build2, apk: build/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: build3, apk: build/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: release0, apk: release/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: release1, apk: release/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: release2, apk: release/WorldEnd.apk }
+          - { api: 35, target: google_apis, name: release3, apk: release/WorldEnd.apk }
           # The signed file people install
-          - { api: 35, target: google_apis, name: release, apk: release/WorldEnd.apk }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
