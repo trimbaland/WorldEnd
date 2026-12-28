@@ -1,17 +1,17 @@
 # World End
 
-An Android app for when the power, the internet, the phone network or the systems we lean on stop working. The whole app is about 125 KB. It needs no internet, ever.
+An Android app for when the power, the internet, the phone network or the systems we lean on stop working. It needs no internet, ever. The app is about 8 MB, nearly all of it the map.
 
 **Install:** download [WorldEnd.apk](release/WorldEnd.apk) on your phone, open it, and allow installing from that source. Android 6 or newer. After that it can be passed from phone to phone with *Tools > Give this app to someone*.
 
 ## What is in it
 
 - **Now:** daylight left, battery left, torch, SOS, and "What is wrong?" answered in one tap. Once something has started, it counts the days and shows the advice for that stage.
-- **54 guides** with search: first hours, systems down, faked messages, water, first aid, warmth, food, sanitation, people, radio, navigation, power, and hazards.
-- **15 tools:** torch, SOS light and whistle, Morse, big sign, compass, GPS position and saved places, sun and moon, CPR beat, time log, bleach doses, days of supplies left, stock list, battery plan, storm distance with air pressure, and sharing the app.
+- **Offline map** of Cranleigh, Surrey: every road, path, stream and wood for 25 km around, and main roads, railways, towns and hospitals across the South East. It finds the nearest water tap, hospital, pharmacy, defibrillator and more, and any street by name. It does not plan routes.
+- **55 guides** with search: first hours, systems down, faked messages, water, first aid, warmth, food, sanitation, people, radio, navigation, power, and hazards.
+- **17 tools:** map, place finder, torch, SOS light and whistle, Morse, big sign, compass, GPS position and saved places, sun and moon, CPR beat, time log, bleach doses, days of supplies left, stock list, battery plan, storm distance with air pressure, and sharing the app.
 - **My plan:** medical card, contacts, code word, checklist, notes, and backup. All of it stays on the phone.
 
-It has no map. Download your region in an offline map app such as Organic Maps while you still can.
 
 ## How it saves battery
 
@@ -23,6 +23,10 @@ It has no map. Download your region in an offline map app such as Organic Maps w
 ## Where the advice comes from
 
 First aid follows the Resuscitation Council UK and European Resuscitation Council 2025 guidelines, and NHS advice on burns. Water, food and carbon monoxide advice follows US CDC, EPA and Ready.gov. Guides checked against a named source say so at the bottom. The rest is widely taught general practice and has not been reviewed by a professional. It does not replace training or a doctor.
+
+## The map
+
+`tools/make_map.py` turns OpenStreetMap files into `map.bin` and `places.txt`. To refresh it or move it elsewhere, run *Actions > Make the offline map*, then build a release. Map data © OpenStreetMap contributors, under the [Open Database License](https://www.openstreetmap.org/copyright). Volunteers make it, so check anything vital in person first. Emergency department labels are theirs too.
 
 ## Changing it
 

@@ -242,9 +242,14 @@ def metres(a, b):
     return math.hypot((a[0] - b[0]) * 111195, (a[1] - b[1]) * 111195 * math.cos(math.radians(a[0])))
 
 
+def nearest_town(towns, la, lo):
+    """Leans towards larger places, which more people know."""
+    return min(towns, key=lambda t: metres((la, lo), t[2:]) * {'C': 0.4, 'T': 0.55, 'V': 1}[t[0]])[1] if towns else ''
+
+
 def write_places(r, path):
-    towns = [(p[1], p[2], p[3]) for p in r.points if p[0] in 'CTV' and p[1]]
-    near = lambda la, lo: min(towns, key=lambda t: metres((la, lo), t[1:]))[0] if towns else ''
+    towns = [p[:4] for p in r.points if p[0] in 'CTV' and p[1]]
+    near = lambda la, lo: nearest_town(towns, la, lo)
     rows = []
     kept = collections.defaultdict(list)
     for k, name, la, lo, er in r.points:
@@ -252,7 +257,7 @@ def write_places(r, path):
         if any(metres((la, lo), q) < 120 for q in kept[k, name]): continue
         if k in 'CTVH' and not name: continue
         kept[k, name].append((la, lo))
-        rows.append((k, name + (' (A&E)' if er and k == 'h' else ''), la, lo, '' if k in 'CTV' else near(la, lo)))
+        rows.append((k, name + (' (emergency)' if er and k == 'h' and 'A&E' not in name else ''), la, lo, '' if k in 'CTV' else near(la, lo)))
     by = collections.defaultdict(list)
     w, s, e, n = r.detail
     for name, g in r.streets:

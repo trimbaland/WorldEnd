@@ -42,6 +42,7 @@ final class MapData {
         String name, near;
         double lat, lon;
         double metres; // set by nearest() and find()
+        private String key, names; // made on the first search
         String title() { return name.length() > 0 ? name : kindName(kind); }
     }
 
@@ -185,20 +186,28 @@ final class MapData {
         return new ArrayList<Place>(hits.subList(0, Math.min(most, hits.size())));
     }
 
+    /** Lower case with no accents or apostrophes, so "st marys" finds "St Mary's". */
+    private static String plain(String s) {
+        boolean ascii = true;
+        for (int i = 0; i < s.length() && ascii; i++) ascii = s.charAt(i) < 128;
+        return (ascii ? s.toLowerCase(java.util.Locale.ROOT) : Guides.fold(s)).replace('-', ' ').replace('(', ' ').replace("'", "").replace("\u2019", "");
+    }
+
     /** Names with a word starting with each word typed: exact names first, then the closest. */
     static List<Place> find(List<Place> all, String query, double lat, double lon, int most) {
-        final String q = Guides.fold(query).trim();
+        final String q = plain(query).trim();
         List<Place> exact = new ArrayList<Place>(), rest = new ArrayList<Place>();
         if (q.length() == 0) return exact;
         String[] words = q.split("\\s+");
         for (Place p : all) {
             if (p.name.length() == 0) continue;
-            String n = " " + Guides.fold(p.name + " " + p.near).replace('-', ' ').replace('(', ' ');
+            if (p.key == null) { p.names = " " + plain(p.name); p.key = p.names + " " + plain(p.near); }
+            String n = p.key;
             boolean ok = true;
             for (String w : words) if (!n.contains(" " + w)) { ok = false; break; }
-            if (!ok || !(" " + Guides.fold(p.name).replace('-', ' ')).contains(" " + words[0])) continue;
+            if (!ok || !p.names.contains(" " + words[0])) continue;
             p.metres = Calc.metres(lat, lon, p.lat, p.lon);
-            (Guides.fold(p.name).equals(q) ? exact : rest).add(p);
+            (p.names.length() == q.length() + 1 && p.names.endsWith(q) ? exact : rest).add(p);
         }
         Collections.sort(exact, CLOSER);
         Collections.sort(rest, CLOSER);

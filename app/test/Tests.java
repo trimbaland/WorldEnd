@@ -94,6 +94,8 @@ public class Tests {
         for (char k : "hpswS".toCharArray()) ok(MapData.nearest(ps, k, d.lat, d.lon, 1).size() == 1, "has a place of kind " + k);
         List<MapData.Place> hit = MapData.find(ps, "cranleigh", 51.0, -0.4, 5);
         ok(hit.size() > 0 && Calc.metres(hit.get(0).lat, hit.get(0).lon, 51.1411, -0.4836) < 2500, "finds Cranleigh");
+        String[][] look = {{"high street cranleigh", "High Street"}, {"knowle lane", "Knowle Lane"}, {"royal surrey", "Royal Surrey County Hospital (emergency)"}, {"st peters hospital", "St Peter's Hospital"}, {"guildford", "Guildford"}, {"horsham", "Horsham"}};
+        for (String[] w : look) { List<MapData.Place> g2 = MapData.find(ps, w[0], 51.1408, -0.4866, 5); ok(g2.size() > 0 && g2.get(0).name.startsWith(w[1]), "find " + w[0] + " gave " + (g2.isEmpty() ? "nothing" : g2.get(0).name)); }
         List<MapData.Place> hs = MapData.nearest(ps, 'h', d.lat, d.lon, 99);
         for (int i = 1; i < hs.size(); i++) ok(hs.get(i - 1).metres <= hs.get(i).metres, "nearest first");
         System.out.println(d.size() + " map tiles, " + pieces + " line pieces, " + ps.size() + " places, " + new File(a[0] + "/map.bin").length() / 1024 + " KB");

@@ -94,7 +94,7 @@ $ battery
 - BBC Radio 4: 92 to 95 FM, and 103 to 105 FM.
 - BBC long wave (198) closed in June 2026, so ignore older advice that mentions it.
 # Medical
-- Nearest A&E: Royal Surrey County Hospital, Guildford, about 13 km north-west.
+- Nearest A&E: Royal Surrey County Hospital, Guildford, about 14 km north-west in a straight line.
 - Cranleigh Village Hospital, 6 High Street, has clinics but no A&E.
 # Getting out
 - Cranleigh has no railway station. The nearest is Shalford, about 11 km by road.

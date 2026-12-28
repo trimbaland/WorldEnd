@@ -8,9 +8,6 @@ on:
       lon: { description: Longitude of the middle, default: "-0.4836" }
       km: { description: Kilometres of detail around it, default: "25" }
       regions: { description: Geofabrik regions, default: "surrey west-sussex hampshire east-sussex berkshire greater-london kent" }
-  push:
-    branches: [map-test]
-    paths: [tools/make_map.py, .github/workflows/map.yml]
 permissions:
   contents: write
 jobs:
@@ -25,17 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install osmium==4.4.0 shapely==2.2.0 numpy
-      - name: Which sources answer
-        run: |
-          for i in 1 2 3 4; do curl -sSIL -m 20 https://download.geofabrik.de/europe/united-kingdom/england/surrey-latest.osm.pbf 2>&1 | head -5; sleep 20; done
-          curl -sS -m 30 https://download.openstreetmap.fr/extracts/europe/united_kingdom/england/ 2>&1 | sed 's/<[^>]*>/ /g' | grep -i 'pbf' | head -60 || true
-          curl -sS -m 30 https://overpass-api.de/api/status 2>&1 | head -5 || true
       - name: Download the counties
         run: |
           mkdir -p /tmp/osm
           for r in $REGIONS; do
             for base in europe/united-kingdom/england europe/great-britain/england; do
-              curl -fsSL --retry 3 -o "/tmp/osm/$r.osm.pbf" "https://download.geofabrik.de/$base/$r-latest.osm.pbf" && break
+              curl -fsSL --retry 6 --retry-delay 20 --retry-all-errors -o "/tmp/osm/$r.osm.pbf" "https://download.geofabrik.de/$base/$r-latest.osm.pbf" && break
             done
             test -s "/tmp/osm/$r.osm.pbf"
           done

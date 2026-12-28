@@ -83,8 +83,22 @@ public final class MainActivity extends Activity {
     };
 
     private final Runnable minute = new Runnable() {
-        @Override public void run() { if (visible && "home".equals(at())) show(true); }
+        @Override public void run() {
+            if (!visible || !"home".equals(at())) return;
+            // Redrawing under a finger, or just after it, would lose the tap
+            if (touching || android.os.SystemClock.uptimeMillis() - touched < 700) main.postDelayed(this, 800);
+            else show(true);
+        }
     };
+    private boolean touching;
+    private long touched;
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        int a = e.getActionMasked();
+        touching = a != android.view.MotionEvent.ACTION_UP && a != android.view.MotionEvent.ACTION_CANCEL;
+        touched = android.os.SystemClock.uptimeMillis();
+        return super.dispatchTouchEvent(e);
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
