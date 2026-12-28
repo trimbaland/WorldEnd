@@ -4,7 +4,7 @@
   pip install osmium shapely
   make_map.py --lat 51.1411 --lon -0.4836 --km 25 surrey.osm.pbf west-sussex.osm.pbf ...
 
-Writes app/assets/map.bin (roads, paths, water, woods) and app/assets/places.txt (names and useful places).
+Writes to app/assets: map.bin (roads, paths, water, woods), places.txt (towns and useful places) and streets.txt.
 Detail covers --km around the centre. Main roads, railways, towns and hospitals cover every file given.
 
 map.bin, big-endian:  "WEM1", centre lat and lon (double), detail box S W N E (4 doubles), number of tiles (int),
@@ -275,8 +275,10 @@ def write_places(r, path):
             mid = q[len(q) // 2]
             rows.append(('S', name, mid[0], mid[1], near(*mid)))
     rows.sort(key=lambda q: (q[0], q[1], q[2]))
-    with open(path, 'w', encoding='utf-8') as f:
-        for k, name, la, lo, by_ in rows: f.write(f'{k}\t{name}\t{round(la * 1e5)}\t{round(lo * 1e5)}\t{by_}\n')
+    # Streets go in a file of their own, read only when somebody searches
+    streets = os.path.join(os.path.dirname(path), 'streets.txt')
+    with open(path, 'w', encoding='utf-8') as f, open(streets, 'w', encoding='utf-8') as g:
+        for k, name, la, lo, by_ in rows: (g if k == 'S' else f).write(f'{k}\t{name}\t{round(la * 1e5)}\t{round(lo * 1e5)}\t{by_}\n')
     print('places', dict(collections.Counter(q[0] for q in rows)))
 
 

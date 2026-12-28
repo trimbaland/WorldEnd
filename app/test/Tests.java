@@ -91,6 +91,7 @@ public class Tests {
             for (int x = (int) (MapData.worldX(d.west) * w); x <= (int) (MapData.worldX(d.east) * w); x++) for (int y = (int) (MapData.worldY(d.north) * w); y <= (int) (MapData.worldY(d.south) * w); y++)
                 ok(d.has(z, x, y), "missing tile " + z + "/" + x + "/" + y); }
         List<MapData.Place> ps = MapData.places(new InputStreamReader(new FileInputStream(a[0] + "/places.txt"), "UTF-8"));
+        ps.addAll(MapData.places(new InputStreamReader(new FileInputStream(a[0] + "/streets.txt"), "UTF-8")));
         for (char k : "ehpswS".toCharArray()) ok(MapData.nearest(ps, k, d.lat, d.lon, 1).size() == 1, "has a place of kind " + k);
         List<MapData.Place> hit = MapData.find(ps, "cranleigh", 51.0, -0.4, 5);
         ok(hit.size() > 0 && Calc.metres(hit.get(0).lat, hit.get(0).lon, 51.1411, -0.4836) < 2500, "finds Cranleigh");

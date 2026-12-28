@@ -36,5 +36,5 @@ jobs:
       - run: |
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           cp /tmp/map.log tools/map.log
-          git add app/assets/map.bin app/assets/places.txt tools/map.log
+          git add app/assets/map.bin app/assets/places.txt app/assets/streets.txt tools/map.log
           git commit -qm "Map from OpenStreetMap, $(date -u +%F)" && git push

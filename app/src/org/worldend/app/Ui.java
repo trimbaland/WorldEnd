@@ -179,15 +179,23 @@ final class Ui {
     /** What is left of something: a solid length on a thin track. */
     static final class Left extends View {
         private final Paint p = new Paint();
-        private final int on, off;
+        private final int off;
+        private int on;
         private float share;
         private final int h;
-        Left(Ui u, float share, int on) {
+        Left(Ui u) {
             super(u.c);
-            this.on = on; off = u.line; h = u.px(10);
-            this.share = Math.max(0, Math.min(1, share));
+            off = u.line; h = u.px(10);
             setLayoutParams(new LinearLayout.LayoutParams(-1, h));
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+        Left(Ui u, float share, int on) { this(u); set(share, on); }
+        void set(float s, int color) {
+            s = Math.max(0, Math.min(1, s));
+            // Less than half a pixel of change is not worth a frame
+            if (color == on && Math.abs(s - share) * Math.max(1, getWidth()) < 0.5f && getWidth() > 0) return;
+            share = s; on = color;
+            invalidate();
         }
         @Override protected void onDraw(Canvas g) {
             float w = getWidth(), x = w * share;

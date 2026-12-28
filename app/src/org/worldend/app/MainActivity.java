@@ -5,6 +5,10 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.hardware.camera2.CameraManager;
 import android.media.AudioManager;
 import android.os.BatteryManager;
@@ -52,7 +56,7 @@ public final class MainActivity extends Activity {
     }
 
     Ui ui;
-    Guides guides;
+    private Guides guides;
     Signal signal;
     SharedPreferences store;
     final Handler main = new Handler(Looper.getMainLooper());
@@ -87,9 +91,11 @@ public final class MainActivity extends Activity {
             if (!visible || !"home".equals(at())) return;
             // Redrawing under a finger, or just after it, would lose the tap
             if (touching || android.os.SystemClock.uptimeMillis() - touched < 700) main.postDelayed(this, 800);
-            else show(true);
+            else if (!fillMeters()) show(true);
+            else nextMinute();
         }
     };
+    private void nextMinute() { main.postDelayed(minute, 60000 - System.currentTimeMillis() % 60000 + 50); }
     private boolean touching;
     private long touched;
 
@@ -97,6 +103,7 @@ public final class MainActivity extends Activity {
         int a = e.getActionMasked();
         touching = a != android.view.MotionEvent.ACTION_UP && a != android.view.MotionEvent.ACTION_CANCEL;
         touched = android.os.SystemClock.uptimeMillis();
+        if (dimmed) { dimmed = false; brightness(-1); }
         return super.dispatchTouchEvent(e);
     }
 
@@ -106,8 +113,6 @@ public final class MainActivity extends Activity {
         ui = new Ui(this);
         signal = new Signal(this);
         tools = new ToolScreens(this);
-        try { guides = Guides.read(new InputStreamReader(getAssets().open("guides.txt"), "UTF-8")); }
-        catch (IOException e) { throw new IllegalStateException(e); }
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         ui.setMode((int) Calc.parse(get("mode")));
         if (b != null && b.getStringArrayList("trail") != null) trail.addAll(b.getStringArrayList("trail"));
@@ -115,6 +120,13 @@ public final class MainActivity extends Activity {
         if (trail.isEmpty()) { trail.add("home"); if (open != null && known(open) && !open.equals("home")) trail.add(open); }
         slowScreen();
         build();
+    }
+
+    /** Read when first needed, which is often never. */
+    Guides guides() {
+        if (guides == null) try { guides = Guides.read(new InputStreamReader(getAssets().open("guides.txt"), "UTF-8")); }
+        catch (IOException e) { throw new IllegalStateException(e); }
+        return guides;
     }
 
     /** Asks for the lowest refresh rate the screen offers. Nothing here moves fast enough to need more. */
@@ -158,7 +170,7 @@ public final class MainActivity extends Activity {
     String at() { return trail.get(trail.size() - 1); }
 
     private boolean known(String r) {
-        if (r.startsWith("g:")) return guides.get(r.substring(2)) != null;
+        if (r.startsWith("g:")) return guides().get(r.substring(2)) != null;
         if (r.startsWith("t:")) for (String id : Tools.IDS) if (id.equals(r.substring(2))) return true;
         return r.equals("home") || r.equals("guides") || r.equals("tools") || r.equals("plan");
     }
@@ -197,7 +209,7 @@ public final class MainActivity extends Activity {
         scroll.scrollTo(0, 0);
         busy = covered = true;
         stayAwake();
-        if (whole) { bar.setVisibility(View.GONE); page.getLayoutParams().width = -1; }
+        if (whole) { brightness(-2); bar.setVisibility(View.GONE); page.getLayoutParams().width = -1; }
     }
 
     void refresh() { remember(); show(true); }
@@ -206,7 +218,8 @@ public final class MainActivity extends Activity {
         main.removeCallbacks(minute);
         Runnable r = onLeave;
         onLeave = null;
-        busy = covered = false;
+        busy = covered = dimmed = false;
+        flush();
         if (r != null) r.run();
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         brightness(-1);
@@ -214,10 +227,47 @@ public final class MainActivity extends Activity {
 
     void stayAwake() { getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }
 
+    /** Brightness for Saver colours, or -1 to leave it to the phone. */
+    private float saver = -1;
+    private boolean dimmed;
+
+    /**
+     * The screen uses more than everything else put together. Indoors or at night, Saver runs it at 60% of the phone's own setting.
+     * Out of doors it leaves it alone, so it can always be read. It takes one reading of the light sensor to tell.
+     */
+    private void readLight() {
+        final SensorManager sm = (SensorManager) getSystemService(SENSOR_SERVICE);
+        Sensor s = sm.getDefaultSensor(Sensor.TYPE_LIGHT);
+        if (s == null || ui.mode != Ui.SAVER) return;
+        SensorEventListener once = new SensorEventListener() {
+            @Override public void onSensorChanged(SensorEvent e) {
+                sm.unregisterListener(this);
+                float set = android.provider.Settings.System.getInt(getContentResolver(), android.provider.Settings.System.SCREEN_BRIGHTNESS, 255) / 255f;
+                float v = e.values[0] < 300 && set < 0.7f ? Math.max(0.05f, set * 0.6f) : -1;
+                if (v == saver) return;
+                saver = v;
+                if (visible && !covered && !dimmed) brightness(-1);
+            }
+            @Override public void onAccuracyChanged(Sensor x, int i) { }
+        };
+        if (light != null) sm.unregisterListener(light);
+        light = once;
+        sm.registerListener(once, s, SensorManager.SENSOR_DELAY_NORMAL);
+    }
+    private SensorEventListener light;
+
+    /** For long waits that must keep the screen on. A touch brings it back. */
+    void undim() { if (dimmed) { dimmed = false; brightness(-1); } }
+    void dimIfIdle(long ms) { if (!dimmed && android.os.SystemClock.uptimeMillis() - touched > ms) { brightness(0.03f); dimmed = true; } }
+
+    /** 0 to 1, or -1 for what the colours call for, or -2 for the phone's own setting. */
     void brightness(float v) {
         WindowManager.LayoutParams p = getWindow().getAttributes();
-        if (v < 0 && ui.mode == Ui.NIGHT) v = 0.02f;
-        p.screenBrightness = v < 0 ? WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE : v;
+        if (v == -1 && ui.mode == Ui.NIGHT) v = 0.02f;
+        if (v == -1 && ui.mode == Ui.SAVER) v = saver;
+        if (v < 0) v = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+        if (p.screenBrightness == v) return; // setting it again would lay the window out again
+        p.screenBrightness = v;
         getWindow().setAttributes(p);
     }
 
@@ -249,7 +299,7 @@ public final class MainActivity extends Activity {
         else if (r.equals("guides")) guideList();
         else if (r.equals("tools")) toolList();
         else if (r.equals("plan")) plan();
-        else if (r.startsWith("g:")) guide(guides.get(r.substring(2)));
+        else if (r.startsWith("g:")) guide(guides().get(r.substring(2)));
         else tools.show(r.substring(r.indexOf(':') + 1));
         nav();
         scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); } });
@@ -309,30 +359,19 @@ public final class MainActivity extends Activity {
             ui.setMode((ui.mode + 1) % 3);
             put("mode", String.valueOf(ui.mode));
             build();
+            readLight();
         } });
         top.addView(mode);
         add(top);
 
         // The two things that run out: light and charge
-        double[] here = here();
-        if (here != null) {
-            Calc.SunDay s = Calc.sunDay(now, here[0], here[1]);
-            if (s.state != 0) add(ui.para(s.state > 0 ? "The sun does not set today." : "The sun does not rise today."));
-            else if (now >= s.rise && now < s.set)
-                meter(Calc.span(s.set - now), "of daylight left. Sunset " + time(s.set) + guessNote(), (s.set - now) / (float) (s.set - s.rise), ui.strong);
-            else {
-                long rise = now < s.rise ? s.rise : Calc.sunDay(now + Calc.DAY, here[0], here[1]).rise;
-                long set = now < s.rise ? Calc.sunDay(now - Calc.DAY, here[0], here[1]).set : s.set;
-                meter(Calc.span(rise - now), "until sunrise at " + time(rise) + guessNote(), (rise - now) / (float) Math.max(1, rise - set), ui.dim);
-            }
-        } else {
-            page.addView(ui.row("Set your position", "Then this shows how much daylight is left", new Go() { void go() { open("t:position"); } }));
-        }
-        int level = battery(BatteryManager.EXTRA_LEVEL);
-        long lasts = tools.batteryLeft();
-        boolean charging = battery(BatteryManager.EXTRA_PLUGGED) > 0;
-        String how = charging ? "battery, charging" : lasts > 0 ? "battery. About " + Calc.span(lasts) + " at the rate since " + time(tools.batterySince()) : "battery";
-        meter(level + "%", how, level / 100f, level <= 15 && !charging ? ui.danger : ui.strong);
+        daylight = new Meter();
+        charge = new Meter();
+        shape = shape(now);
+        if (here() == null) page.addView(ui.row("Set your position", "Then this shows how much daylight is left", new Go() { void go() { open("t:position"); } }));
+        else add(daylight.box);
+        add(charge.box);
+        fillMeters();
         add(ui.gap(14));
 
         torchButton = ui.button("", new Go() { void go() { torch(!torchOn); } });
@@ -362,7 +401,7 @@ public final class MainActivity extends Activity {
             int d = dayNumber(began, now);
             String id = d <= 1 ? "firstday" : d <= 3 ? "threedays" : d <= 14 ? "twoweeks" : "longterm";
             add(ui.head("For day " + d));
-            rows(new String[][]{{guides.get(id).title, guides.get(id).summary, "g:" + id}, {"Days left", tools.rationLine(), "t:rations"}, {"Battery plan", "", "t:battery"}});
+            rows(new String[][]{{guides().get(id).title, guides().get(id).summary, "g:" + id}, {"Days left", tools.rationLine(), "t:rations"}, {"Battery plan", "", "t:battery"}});
             add(ui.gap(12));
             add(confirm("Stop counting days", new Go() { void go() { put("start", null); refresh(); } }));
         } else {
@@ -373,19 +412,52 @@ public final class MainActivity extends Activity {
             add(ui.para("Count the days, and see the right advice for each stage."));
             add(ui.button("Start counting from today", new Go() { void go() { put("start", String.valueOf(System.currentTimeMillis())); scrolls.remove("home"); scroll.scrollTo(0, 0); show(true); } }));
         }
-        if (visible) main.postDelayed(minute, 60000 - now % 60000 + 50);
+        if (visible) nextMinute();
     }
 
     private String guessNote() { return get("here").length() == 0 ? " (" + guess() + ")" : ""; }
 
-    private void meter(String big, String small, float share, int color) {
-        LinearLayout m = ui.column();
-        TextView b = ui.big(big);
-        b.setTextColor(color);
-        m.addView(b);
-        m.addView(new Ui.Left(ui, share, color));
-        m.addView(ui.pad(ui.label(small, 16, ui.text, false), 0, 6, 0, 8));
-        add(m);
+    /** A big figure, a bar, and what it means. */
+    private final class Meter {
+        final LinearLayout box = ui.column();
+        final TextView big = ui.big(""), small = ui.pad(ui.label("", 16, ui.text, false), 0, 6, 0, 8);
+        final Ui.Left bar = new Ui.Left(ui);
+        Meter() { box.addView(big); box.addView(bar); box.addView(small); }
+        /** Touches only what has changed, so most minutes redraw one line. */
+        void set(String b, String s, float share, int color) {
+            if (!b.contentEquals(big.getText())) big.setText(b);
+            if (big.getCurrentTextColor() != color) big.setTextColor(color);
+            if (!s.contentEquals(small.getText())) small.setText(s);
+            bar.set(share, color);
+        }
+    }
+    private Meter daylight, charge;
+    private String shape;
+    /** Changes when the page needs more than new figures. */
+    private String shape(long now) { long b = (long) Calc.parse(get("start")); return (here() == null) + "," + (b > 0 ? dayNumber(b, now) : 0); }
+
+    /** Brings the figures up to date. False if the whole page has to be drawn again. */
+    private boolean fillMeters() {
+        long now = System.currentTimeMillis();
+        if (!shape(now).equals(shape)) return false;
+        double[] here = here();
+        if (here != null) {
+            Calc.SunDay s = Calc.sunDay(now, here[0], here[1]);
+            if (s.state != 0) daylight.set(s.state > 0 ? "24 h" : "0 h", s.state > 0 ? "of daylight. The sun does not set today." : "of daylight. The sun does not rise today.", s.state > 0 ? 1 : 0, ui.strong);
+            else if (now >= s.rise && now < s.set)
+                daylight.set(Calc.span(s.set - now), "of daylight left. Sunset " + time(s.set) + guessNote(), (s.set - now) / (float) (s.set - s.rise), ui.strong);
+            else {
+                long rise = now < s.rise ? s.rise : Calc.sunDay(now + Calc.DAY, here[0], here[1]).rise;
+                long set = now < s.rise ? Calc.sunDay(now - Calc.DAY, here[0], here[1]).set : s.set;
+                daylight.set(Calc.span(rise - now), "until sunrise at " + time(rise) + guessNote(), (rise - now) / (float) Math.max(1, rise - set), ui.dim);
+            }
+        }
+        int level = battery(BatteryManager.EXTRA_LEVEL);
+        long lasts = tools.batteryLeft();
+        boolean charging = battery(BatteryManager.EXTRA_PLUGGED) > 0;
+        charge.set(level + "%", charging ? "battery, charging" : lasts > 0 ? "battery. About " + Calc.span(lasts) + " at the rate since " + time(tools.batterySince()) : "battery",
+                level / 100f, level <= 15 && !charging ? ui.danger : ui.strong);
+        return true;
     }
 
     static int dayNumber(long from, long now) {
@@ -397,6 +469,7 @@ public final class MainActivity extends Activity {
     void torch(boolean on) {
         if (!signal.light(on, torchLow)) { say("Another app is using the camera. Close it and try again."); return; }
         torchOn = on;
+        watchTorch();
         if (torchButton != null) paintTorch(torchButton);
     }
 
@@ -419,15 +492,15 @@ public final class MainActivity extends Activity {
     private void fillGuides(LinearLayout list) {
         list.removeAllViews();
         if (query.trim().length() > 1) {
-            List<Guides.Guide> hits = guides.search(query);
+            List<Guides.Guide> hits = guides().search(query);
             if (hits.isEmpty()) list.addView(ui.para("Nothing matches. Try one short word, or clear the box to see every guide."));
             list.addView(ui.gap(12));
             for (Guides.Guide g : hits.subList(0, Math.min(12, hits.size()))) guideRow(list, g);
             return;
         }
-        for (String c : guides.categories()) {
+        for (String c : guides().categories()) {
             list.addView(ui.head(c));
-            for (Guides.Guide g : guides.all) if (g.category.equals(c)) guideRow(list, g);
+            for (Guides.Guide g : guides().all) if (g.category.equals(c)) guideRow(list, g);
         }
     }
 
@@ -457,7 +530,7 @@ public final class MainActivity extends Activity {
                 if (before != '>' && before != '$') add(ui.gap(12));
                 final boolean tool = k == '$';
                 add(ui.rule());
-                add(ui.row(tool ? Tools.name(t) : guides.get(t).title, tool ? "Tool" : null, new Go() { void go() { open((tool ? "t:" : "g:") + t); } }));
+                add(ui.row(tool ? Tools.name(t) : guides().get(t).title, tool ? "Tool" : null, new Go() { void go() { open((tool ? "t:" : "g:") + t); } }));
             }
             before = k;
         }
@@ -551,8 +624,20 @@ public final class MainActivity extends Activity {
 
     void say(String s) { android.widget.Toast.makeText(this, s, android.widget.Toast.LENGTH_LONG).show(); }
 
+    private final Map<String, String> unsaved = new HashMap<String, String>();
+    private final Runnable flush = new Runnable() { @Override public void run() { flush(); } };
+
+    /** For typing: saves once the typing pauses, or the moment the page or app is left. */
+    void putSoon(String k, String v) { unsaved.put(k, v); main.removeCallbacks(flush); main.postDelayed(flush, 1500); }
+    void flush() {
+        if (unsaved.isEmpty()) return;
+        main.removeCallbacks(flush);
+        for (Map.Entry<String, String> e : unsaved.entrySet()) put(e.getKey(), e.getValue());
+        unsaved.clear();
+    }
+
     String get(String k) { return store.getString(k, ""); }
-    void put(String k, String v) { if (v == null || v.length() == 0) store.edit().remove(k).apply(); else store.edit().putString(k, v).apply(); }
+    void put(String k, String v) { if (get(k).equals(v == null ? "" : v)) return; if (v == null || v.length() == 0) store.edit().remove(k).apply(); else store.edit().putString(k, v).apply(); }
     JSONArray list(String k) { try { return new JSONArray(get(k)); } catch (JSONException e) { return new JSONArray(); } }
 
     String time(long t) { return android.text.format.DateFormat.getTimeFormat(this).format(new Date(t)); }
@@ -578,17 +663,34 @@ public final class MainActivity extends Activity {
         return BatteryManager.EXTRA_LEVEL.equals(what) ? v * 100 / Math.max(1, i.getIntExtra(BatteryManager.EXTRA_SCALE, 100)) : v;
     }
 
+    /** True between onCreate and onStart: the page has just been drawn. */
+    private boolean fresh = true;
+    private boolean watching;
+
+    /** Follows the torch only once this app has used it. Asking the camera service at every start costs time. */
+    private void watchTorch() {
+        if (watching || !visible || !signal.used()) return;
+        watching = true;
+        signal.manager().registerTorchCallback(torchWatch, main);
+    }
+
+    @Override public void onTrimMemory(int level) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_BACKGROUND && !visible) tools.forgetMap(); }
+
+    @Override protected void onPause() { flush(); super.onPause(); }
+
     @Override protected void onStart() {
         super.onStart();
         visible = true;
         tools.batterySample();
-        if (signal.hasLight()) signal.manager().registerTorchCallback(torchWatch, main);
-        if ("home".equals(at())) show(true);
+        watchTorch();
+        if ("home".equals(at())) { if (fresh || fillMeters()) nextMinute(); else show(true); }
+        fresh = false;
     }
 
     @Override protected void onStop() {
         visible = false;
-        if (signal.hasLight()) signal.manager().unregisterTorchCallback(torchWatch);
+        if (watching) { watching = false; signal.manager().unregisterTorchCallback(torchWatch); }
+        if (light != null) ((SensorManager) getSystemService(SENSOR_SERVICE)).unregisterListener(light);
         // The torch may stay on with the screen off. Everything else stops.
         remember();
         idle = onLeave != null; // a form must keep what was typed, so only live screens are rebuilt
@@ -600,6 +702,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        readLight();
         if (idle && at().startsWith("t:")) show(true); else if (onLeave == null) brightness(-1);
         idle = false;
     }

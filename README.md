@@ -15,10 +15,15 @@ An Android app for when the power, the internet, the phone network or the system
 
 ## How it saves battery
 
-- No services, background work, notifications, or network permission. When it is not on screen, it does nothing.
-- Pages are still. A page being read draws no frames, which the device test measures.
-- *Saver* colours are pure black and yellow with a blue channel of zero, so OLED screens leave blue pixels off. *Night* is red and dims the screen. *Daylight* is black on white, for bright sun.
-- It asks for the screen's lowest refresh rate. GPS, compass, pressure, sound and light run only while you use them, and GPS stops by itself.
+- No services, background work, wake locks, alarms, notifications, or network permission. When it is not on screen, it does nothing.
+- Pages are still. A page being read draws no frames, which the device test measures. The Now page changes only the figures that moved, once a minute.
+- The screen uses more than everything else together. *Saver* is pure black and yellow with a blue channel of zero, so OLED screens leave blue pixels off. Indoors and at night it also runs the screen at 60% of the phone's own brightness. It takes one light reading to tell, and leaves the brightness alone outdoors. *Night* is red and very dim. *Daylight* is black on white, for bright sun, at the phone's own brightness.
+- The map is drawn once and slid under your finger. Small moves need no drawing.
+- GPS first asks if the phone already knows, stops as soon as the fix is good enough to walk by, and dims the screen while it searches.
+- Compass, pressure, light and sound run only while you use them. The camera service, guides and street names are not loaded until something needs them.
+- It asks for the screen's lowest refresh rate.
+
+`app/test/bench.py old.apk new.apk` compares two builds on a connected phone.
 
 ## Where the advice comes from
 
@@ -26,7 +31,7 @@ First aid follows the Resuscitation Council UK and European Resuscitation Counci
 
 ## The map
 
-`tools/make_map.py` turns OpenStreetMap files into `map.bin` and `places.txt`. To refresh it or move it elsewhere, run *Actions > Make the offline map*, then build a release. Map data © OpenStreetMap contributors, under the [Open Database License](https://www.openstreetmap.org/copyright). Volunteers make it, so check anything vital in person first. Emergency department labels are theirs too.
+`tools/make_map.py` turns OpenStreetMap files into `map.bin`, `places.txt` and `streets.txt`. To refresh it or move it elsewhere, run *Actions > Make the offline map*, then build a release. Map data © OpenStreetMap contributors, under the [Open Database License](https://www.openstreetmap.org/copyright). Volunteers make it, so check anything vital in person first. Emergency department labels are theirs too.
 
 ## Changing it
 

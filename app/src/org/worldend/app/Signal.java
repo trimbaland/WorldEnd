@@ -17,8 +17,18 @@ final class Signal {
     private int strengths = 1;
     private volatile Thread running;
 
+    private final boolean flash;
+    private boolean looked;
+
     Signal(Context c) {
         cams = (CameraManager) c.getSystemService(Context.CAMERA_SERVICE);
+        flash = c.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_FLASH);
+    }
+
+    /** Asks the camera service once, the first time a light is wanted. */
+    private void look() {
+        if (looked) return;
+        looked = true;
         try {
             for (String id : cams.getCameraIdList()) {
                 CameraCharacteristics q = cams.getCameraCharacteristics(id);
@@ -38,13 +48,15 @@ final class Signal {
         } catch (Exception ignored) { /* no usable camera: hasLight() is false */ }
     }
 
-    boolean hasLight() { return cam != null; }
-    boolean canDim() { return strengths > 1; }
+    boolean hasLight() { return flash && !(looked && cam == null); }
+    boolean used() { return cam != null; }
+    boolean canDim() { look(); return strengths > 1; }
     String camera() { return cam; }
     CameraManager manager() { return cams; }
 
     /** Returns false if another app is using the camera. */
     boolean light(boolean on, boolean low) {
+        look();
         if (cam == null) return false;
         try {
             if (on && strengths > 1) {

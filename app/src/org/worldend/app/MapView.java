@@ -87,7 +87,15 @@ final class MapView extends View {
 
     /** Draws everything again, after marks or the person's position change. */
     void redraw() { pic = null; invalidate(); }
-    private void changed() { invalidate(); if (moved != null) moved.run(); }
+    private void changed() {
+        invalidate();
+        if (moved == null || telling) return;
+        // While a finger is down, five times a second is plenty for the figures below the map
+        if (fingers) { telling = true; postDelayed(tell, 200); } else moved.run();
+    }
+    private boolean telling;
+    private final Runnable tell = new Runnable() { @Override public void run() { telling = false; if (moved != null) moved.run(); } };
+    @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); removeCallbacks(tell); }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         getParent().requestDisallowInterceptTouchEvent(true);
@@ -95,8 +103,8 @@ final class MapView extends View {
         drag.onTouchEvent(e);
         int a = e.getActionMasked();
         if (a == MotionEvent.ACTION_DOWN) pinching = false;
-        if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) invalidate();
         fingers = a != MotionEvent.ACTION_UP && a != MotionEvent.ACTION_CANCEL;
+        if (!fingers) invalidate();
         return true;
     }
     private boolean fingers;
@@ -108,14 +116,26 @@ final class MapView extends View {
         if (w == 0 || h == 0) return;
         double s = world();
         boolean same = pic != null && picZoom == zoom && picX == x && picY == y;
-        boolean near = pic != null && Math.abs(picZoom - zoom) < 0.7 && Math.abs(picX - x) * s < w / 5.0 && Math.abs(picY - y) * s < h / 6.0;
-        if (!same && !(fingers && near)) paint(w, h);
+// Still covered by the picture, and at the same scale? Then sliding it is enough. While pinching, or being dragged fast, a rougher fit will do.
+        boolean near = pic != null && (picZoom == zoom || fingers && Math.abs(picZoom - zoom) < 0.7)
+                && Math.abs(picX - x) * s <= edge(w) * (fingers ? 1.4 : 1) && Math.abs(picY - y) * s <= edge(h) * (fingers ? 1.4 : 1);
+        if (!(same || near)) {
+            // Mid-drag, draw further ahead the way the finger is going, so one drawing lasts a whole swipe
+            double hereX = x, hereY = y;
+            if (fingers && pic != null && picZoom == zoom) {
+                double aheadX = edge(w) * 0.95 / s, aheadY = edge(h) * 0.95 / s;
+                x += Math.max(-aheadX, Math.min(aheadX, x - picX));
+                y += Math.max(-aheadY, Math.min(aheadY, y - picY));
+            }
+            paint(w, h);
+            x = hereX; y = hereY;
+        }
         g.drawColor(u.bg);
         float f = (float) Math.pow(2, zoom - picZoom);
         g.save();
         g.translate((float) ((picX - x) * s) + w / 2f, (float) ((picY - y) * s) + h / 2f);
         g.scale(f, f);
-        g.drawBitmap(pic, -w / 2f, -h / 2f, still);
+        g.drawBitmap(pic, -pic.getWidth() / 2f, -pic.getHeight() / 2f, still);
         g.restore();
         // The middle, which "Save this spot" uses
         p.setStyle(Paint.Style.STROKE);
@@ -126,6 +146,8 @@ final class MapView extends View {
         g.drawLine(w / 2f, h / 2f - l, w / 2f, h / 2f - r, p); g.drawLine(w / 2f, h / 2f + r, w / 2f, h / 2f + l, p);
     }
 
+    private static int edge(int size) { return size / 5; }
+
     private int water, waterEdge, wood, open, built;
     private void colours() {
         if (u.mode == Ui.DAY) { water = 0xFFBFDDF2; waterEdge = 0xFF1F6FA8; wood = 0xFFD3E8C8; open = 0xFFEAF4E2; built = 0xFFECECEC; }
@@ -135,6 +157,8 @@ final class MapView extends View {
     }
 
     private void paint(int w, int h) {
+        // A little more than the screen holds, so small moves need no drawing at all
+        w += 2 * edge(w); h += 2 * edge(h);
         if (pic == null || pic.getWidth() != w || pic.getHeight() != h) pic = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565);
         picX = x; picY = y; picZoom = zoom;
         colours();
@@ -274,7 +298,7 @@ final class MapView extends View {
         double s = world(), hw = w / 2.0 / s, hh = h / 2.0 / s;
         double west = MapData.lon(x - hw), east = MapData.lon(x + hw), north = MapData.lat(y - hh), south = MapData.lat(y + hh);
         List<MapData.Place> in = new ArrayList<MapData.Place>();
-        for (MapData.Place q : places) if (q.kind != 'S' && q.lon > west && q.lon < east && q.lat > south && q.lat < north) in.add(q);
+        for (MapData.Place q : places) if (q.lon > west && q.lon < east && q.lat > south && q.lat < north) in.add(q);
         // What was asked for goes on before any town name
         if (only != 0) for (MapData.Place q : in) if (q.is(only)) mark(g, q, w, h);
         String order = "CTV";
@@ -294,7 +318,7 @@ final class MapView extends View {
                     if (big ? zoom < (pass == MapData.SECOND ? 12.5 : 9) : zoom < 14.6 && !(l.kind == MapData.RIVER && zoom >= 12)) continue;
                     String name = l.name;
                     // Far out, only the road number
-                    if (big && zoom < 14.5) { int gap = name.indexOf(' '); String ref = gap < 0 ? name : name.substring(0, gap); if (!ref.matches("[AMB]\\d+.*")) continue; name = ref; }
+                    if (big && zoom < 14.5) { int gap = name.indexOf(' '); String ref = gap < 0 ? name : name.substring(0, gap); if (ref.length() < 2 || "AMB".indexOf(ref.charAt(0)) < 0 || !Character.isDigit(ref.charAt(1))) continue; name = ref; }
                     if (near(name, a, b)) continue;
                     t.setTextSize(u.px(13));
                     t.setTypeface(u.regular);

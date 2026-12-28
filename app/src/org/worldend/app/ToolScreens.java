@@ -293,9 +293,10 @@ final class ToolScreens {
             }
             @Override public void onAccuracyChanged(Sensor s, int v) { if (s.getType() == Sensor.TYPE_MAGNETIC_FIELD) trust = v; }
         };
-        if (rot != null) sm.registerListener(l, rot, SensorManager.SENSOR_DELAY_UI);
-        else sm.registerListener(l, acc, SensorManager.SENSOR_DELAY_UI);
-        sm.registerListener(l, mag, rot != null ? SensorManager.SENSOR_DELAY_NORMAL : SensorManager.SENSOR_DELAY_UI); // with rot, only for its accuracy
+        // Ten readings a second look smooth enough. The usual rate for screens is seventeen.
+        if (rot != null) sm.registerListener(l, rot, 100000);
+        else sm.registerListener(l, acc, 100000);
+        sm.registerListener(l, mag, rot != null ? 1000000 : 100000); // with rot, only for its accuracy
         a.onLeave = new Runnable() { public void run() { sm.unregisterListener(l); } };
     }
 
@@ -394,6 +395,11 @@ final class ToolScreens {
             return;
         }
         if (locating) return;
+        // Another app may have found the position a moment ago. That costs nothing.
+        try {
+            Location had = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+            if (had != null && had.getAccuracy() <= 20 && SystemClock.elapsedRealtimeNanos() - had.getElapsedRealtimeNanos() < 20000000000L) { save(had); gps.fix(); gps.end(); return; }
+        } catch (SecurityException e) { return; }
         locating = true;
         gps.begin();
         final Runnable before = a.onLeave;
@@ -403,13 +409,17 @@ final class ToolScreens {
         final Location[] best = new Location[1];
         final Runnable[] tick = new Runnable[1];
         final LocationListener l = new LocationListener() {
+            long found;
             void finish() { stopGps(lm, this, tick[0], before); gps.end(); }
             @Override public void onLocationChanged(Location x) {
                 if (best[0] == null || x.getAccuracy() <= best[0].getAccuracy()) best[0] = x;
                 gps.say("Good to " + Math.round(best[0].getAccuracy()) + " m, still improving");
                 save(best[0]);
                 gps.fix();
-                if (best[0].getAccuracy() <= 12 || SystemClock.elapsedRealtime() - began > 60000) finish();
+                if (found == 0) found = SystemClock.elapsedRealtime();
+                long since = SystemClock.elapsedRealtime() - found;
+                // Good enough to walk by. Waiting longer costs more than the last few metres are worth.
+                if (best[0].getAccuracy() <= 12 || best[0].getAccuracy() <= 25 && since > 8000 || since > 30000) finish();
             }
             @Override public void onStatusChanged(String s, int i, Bundle b) { }
             @Override public void onProviderEnabled(String s) { }
@@ -424,6 +434,7 @@ final class ToolScreens {
                 return;
             }
             if (best[0] == null) gps.say("Searching for " + Calc.span(t) + ". Keep this page open. GPS stops by itself.");
+            a.dimIfIdle(15000);
             a.main.postDelayed(this, 10000);
         } };
         a.onLeave = new Runnable() { public void run() { stopGps(lm, l, tick[0], null); if (before != null) before.run(); } };
@@ -438,6 +449,7 @@ final class ToolScreens {
         locating = false;
         a.onLeave = before;
         a.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        a.undim();
     }
 
     /** Dated by the phone's clock, not the satellite's, because every age shown is worked out from the phone's clock. */
@@ -472,7 +484,15 @@ final class ToolScreens {
     // ---- Map ----
 
     private MapData map;
-    private List<MapData.Place> known;
+    private List<MapData.Place> known, streets;
+
+    /** Frees about 5 MB when the phone is short of memory. */
+    void forgetMap() { map = null; known = streets = null; }
+
+    private List<MapData.Place> places(String file) {
+        try { return MapData.places(new java.io.InputStreamReader(a.getAssets().open(file), "UTF-8")); }
+        catch (java.io.IOException e) { throw new IllegalStateException(e); }
+    }
     /** A spot picked on the map, on its way to the Save place form. */
     private String spot;
 
@@ -489,7 +509,7 @@ final class ToolScreens {
                     return b.array();
                 }
             });
-            known = MapData.places(new java.io.InputStreamReader(a.getAssets().open("places.txt"), "UTF-8"));
+            known = places("places.txt");
         } catch (java.io.IOException e) { throw new IllegalStateException(e); }
         return map;
     }
@@ -601,9 +621,11 @@ final class ToolScreens {
     private void showMe(MapView v) {
         String[] h = a.get("here").split(",");
         if (h.length < 5) return;
-        v.meX = MapData.worldX(Calc.signed(h[1]));
-        v.meY = MapData.worldY(Calc.signed(h[0]));
-        v.meMetres = (float) Calc.parse(h[3]);
+        double x = MapData.worldX(Calc.signed(h[1])), y = MapData.worldY(Calc.signed(h[0]));
+        float good = (float) Calc.parse(h[3]);
+        // About 2 metres on the ground
+        if (Math.abs(x - v.meX) < 8e-8 && Math.abs(y - v.meY) < 8e-8 && Math.abs(good - v.meMetres) < 5) return;
+        v.meX = x; v.meY = y; v.meMetres = good;
         v.redraw();
     }
 
@@ -644,7 +666,8 @@ final class ToolScreens {
             kinds.setVisibility(asked ? View.GONE : View.VISIBLE);
             if (!asked) return;
             list.addView(ui.gap(10));
-            List<MapData.Place> hits = MapData.find(known, finding, la, lo, 25);
+            if (streets == null) { streets = places("streets.txt"); streets.addAll(known); } // only a search needs them
+            List<MapData.Place> hits = MapData.find(streets, finding, la, lo, 25);
             if (hits.isEmpty()) list.addView(ui.para("Nothing on the map has that name. Try only the first word."));
             for (MapData.Place p : hits) placeRow(list, p, la, lo);
         } };
@@ -1062,7 +1085,7 @@ final class ToolScreens {
     private void notes() {
         final EditText e = ui.field("Diary, plans, anything", a.get("n.all"), true, false);
         e.setMinLines(14);
-        e.addTextChangedListener(new MainActivity.Watch() { void changed(String s) { a.put("n.all", s); } });
+        e.addTextChangedListener(new MainActivity.Watch() { void changed(String s) { a.putSoon("n.all", s); } });
         a.add(ui.button("Add today's date", new Go() { void go() {
             String s = e.getText().toString();
             e.setText(s + (s.length() == 0 || s.endsWith("\n") ? "" : "\n") + MainActivity.dateTime(System.currentTimeMillis()) + "\n");
@@ -1211,7 +1234,7 @@ final class ToolScreens {
         a.add(ui.pad(ui.label(label, 16, ui.text, true), 0, 14, 0, 4));
         EditText e = ui.field("", a.get(key), multi, false);
         e.setContentDescription(label);
-        e.addTextChangedListener(new MainActivity.Watch() { void changed(String s) { a.put(key, s); } });
+        e.addTextChangedListener(new MainActivity.Watch() { void changed(String s) { a.putSoon(key, s); } });
         a.add((View) e);
     }
 
