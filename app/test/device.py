@@ -75,6 +75,32 @@ for _ in range(20):
 want('41.38'); shot('16-position')
 tap('Name, such as Home'); type_in('Home'); sh('input keyevent 111'); tap('Save place'); time.sleep(.5); tap('Home'); want('Point me there'); shot('17-place')
 tap('Point me there'); time.sleep(1.5); shot('18-compass-to')
+# Map: the emulator is put in Cranleigh
+adb('emu', 'geo', 'fix', '-0.4836', '51.1411', '60')
+go('t:map'); want('Find', 'Save spot', 'Zoom in'); time.sleep(1); shot('21-map')
+tap('Me')
+for _ in range(25):
+    adb('emu', 'geo', 'fix', '-0.4836', '51.1411', '60'); time.sleep(1)
+    if 'where you are' in seen(): break
+want('where you are'); shot('22-map-me')
+for _ in range(3): tap('Zoom out')
+shot('23-map-out')
+for _ in range(3): tap('Zoom out')
+shot('24-map-far')
+for _ in range(8): tap('Zoom in')
+sh('input swipe 700 900 300 1300 400'); time.sleep(.5); want('of you'); shot('25-map-near')
+tap('Save spot'); want('Saved places'); tap('Name, such as Home'); type_in('Well'); sh('input keyevent 111'); tap('Save place'); tap('Well'); want('Show on map'); tap('Show on map'); time.sleep(1); shot('26-map-place')
+tap('Find'); want('Hospital  [H]', 'Pharmacy  [Ph]'); shot('27-find')
+tap('Hospital  [H]'); want('Show them on the map'); shot('28-hospitals'); tap('Show them on the map'); time.sleep(1); shot('29-map-hospitals')
+go('t:find'); tap('Street, village or place'); type_in('guildford'); want('Town'); shot('29b-search'); sh('input keyevent 111')
+go('t:map')
+pid = sh(f'pidof {PKG}').split()[0]; time.sleep(4)
+def cpu0(): return sum(map(int, sh(f'cat /proc/{pid}/stat').rsplit(')', 1)[1].split()[11:13]))
+c0 = cpu0(); time.sleep(20); print(f'IDLE with the map open for 20 s: {(cpu0()-c0)*10} ms of processor time')
+c0 = cpu0()
+for q in range(10): sh(f'input swipe {300 + q % 2 * 400} 1000 {700 - q % 2 * 400} {700 + q * 30} 300')
+print(f'Ten map drags: {(cpu0()-c0)*10} ms of processor time')
+go('g:cranleigh'); shot('29c-cranleigh')
 go('t:supplies'); tap('Add an item'); tap('Rice'); type_in('Beans'); sh('input keyevent 111'); tap('2027-06'); type_in('2028-01'); sh('input keyevent 111'); tap('Save item'); want('Beans', 'Use by 2028-01'); shot('19-supplies')
 go('t:rations'); shot('20-days-left')
 for r in 'battery storm timelog medical people notes check-kit backup share morse torch sign'.split():
@@ -92,7 +118,7 @@ go(); tap('Screen colours: Saver. Tap to change.'); shot('40-night'); tap('Scree
 go('g:cpr'); shot('42-daylight-guide')
 go(); tap('Screen colours: Daylight. Tap to change.')
 sh('settings put system font_scale 1.6'); go(); shot('50-large-text'); go('g:start'); shot('51-large-text-guide'); sh('settings put system font_scale 1.0')
-sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); go(); time.sleep(1); shot('52-sideways'); sh('settings put system user_rotation 0')
+sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); go(); time.sleep(1); shot('52-sideways'); go('t:map'); time.sleep(1); shot('53-map-sideways'); sh('settings put system user_rotation 0')
 
 # Idle cost: with nothing being touched, the app must draw nothing and use no processor time
 go('g:start'); time.sleep(3)

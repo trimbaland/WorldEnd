@@ -214,6 +214,14 @@ public final class MainActivity extends Activity {
         View f = getCurrentFocus();
         if (f != null) ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(f.getWindowToken(), 0);
         String r = at();
+        if (r.equals("t:map") || r.startsWith("t:map:")) {
+            scroll.removeAllViews();
+            page = ui.column();
+            scroll.addView(tools.mapPage(r.length() > 6 ? r.substring(6) : ""), new ViewGroup.LayoutParams(-1, -1));
+            nav();
+            scroll.scrollTo(0, 0);
+            return;
+        }
         page = ui.column();
         ui.pad(page, 20, 12, 20, 32);
         // Sideways or on a tablet, keep lines a readable length
@@ -319,6 +327,9 @@ public final class MainActivity extends Activity {
         sos.setTextColor(ui.danger);
         sos.setBackground(ui.box(ui.danger, 1.5f));
         page.addView(signal.hasLight() ? ui.across(torchButton, sos) : ui.across(sos));
+        page.addView(ui.across(
+            ui.button("Map", new Go() { void go() { open("t:map"); } }),
+            ui.button("Nearest help", new Go() { void go() { open("t:find"); } })));
 
         add(ui.head("What is wrong?"));
         rows(new String[][]{
@@ -351,7 +362,7 @@ public final class MainActivity extends Activity {
         if (visible) main.postDelayed(minute, 60000 - now % 60000 + 50);
     }
 
-    private String guessNote() { return get("here").length() == 0 ? " (Madrid)" : ""; }
+    private String guessNote() { return get("here").length() == 0 ? " (" + guess() + ")" : ""; }
 
     private void meter(String big, String small, float share, int color) {
         LinearLayout m = ui.column();
@@ -533,11 +544,17 @@ public final class MainActivity extends Activity {
     String time(long t) { return android.text.format.DateFormat.getTimeFormat(this).format(new Date(t)); }
     static String dateTime(long t) { return DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(t)); }
 
-    /** Last known position, or Madrid for a phone set to Spanish mainland time, or null. */
+    /** Stands in for a position until there is one, going by the phone's time zone. */
+    private static final Object[][] GUESS = {{"Europe/London", "Cranleigh", 51.1411, -0.4836}, {"Europe/Madrid", "Madrid", 40.4168, -3.7038}};
+    private static Object[] guessed() { for (Object[] g : GUESS) if (g[0].equals(TimeZone.getDefault().getID())) return g; return null; }
+    String guess() { Object[] g = guessed(); return g == null ? "nowhere" : (String) g[1]; }
+
+    /** Last known position, or a guess from the time zone, or null. */
     double[] here() {
         String[] p = get("here").split(",");
         if (p.length >= 2) return new double[]{Double.parseDouble(p[0]), Double.parseDouble(p[1])};
-        return "Europe/Madrid".equals(TimeZone.getDefault().getID()) ? new double[]{40.4168, -3.7038} : null;
+        Object[] g = guessed();
+        return g == null ? null : new double[]{(Double) g[2], (Double) g[3]};
     }
 
     int battery(String what) {

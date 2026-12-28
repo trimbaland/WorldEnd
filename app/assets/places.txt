@@ -1,0 +1,130 @@
+C	London	5151110	-12360	
+H	Hamlet 0	5103633	-27253	Horsham
+H	Hamlet 1	5124396	-62855	Guildford
+H	Hamlet 10	5106629	-24065	Horsham
+H	Hamlet 11	5120289	-28062	Cranleigh
+H	Hamlet 12	5096780	-30877	Horsham
+H	Hamlet 13	5104484	-59414	Cranleigh
+H	Hamlet 14	5108311	-46741	Cranleigh
+H	Hamlet 15	5127957	-38554	Guildford
+H	Hamlet 16	5121853	-64634	Guildford
+H	Hamlet 17	5122115	-55759	Guildford
+H	Hamlet 18	5127403	-41774	Guildford
+H	Hamlet 19	5101022	-54823	Cranleigh
+H	Hamlet 2	5123881	-29293	Cranleigh
+H	Hamlet 20	5120687	-39522	Cranleigh
+H	Hamlet 21	5103085	-65962	Cranleigh
+H	Hamlet 22	5123717	-72897	Guildford
+H	Hamlet 23	5114974	-31583	Horsham
+H	Hamlet 24	5102258	-76879	Cranleigh
+H	Hamlet 25	5132754	-29141	Guildford
+H	Hamlet 26	5122668	-33607	Cranleigh
+H	Hamlet 27	5126422	-49810	Guildford
+H	Hamlet 28	5130610	-20923	London
+H	Hamlet 29	5122330	-34402	Cranleigh
+H	Hamlet 3	5104638	-24535	Horsham
+H	Hamlet 4	5118688	-74490	Guildford
+H	Hamlet 5	5110026	-57972	Cranleigh
+H	Hamlet 6	5101943	-40748	Horsham
+H	Hamlet 7	5111173	-21425	Horsham
+H	Hamlet 8	5112106	-44231	Cranleigh
+H	Hamlet 9	5130147	-77987	Guildford
+S	Avenue -1	5114110	-48510	Cranleigh
+S	Avenue -2	5114110	-48660	Cranleigh
+S	Avenue -3	5114110	-48810	Cranleigh
+S	Avenue -4	5114110	-48960	Cranleigh
+S	Avenue -5	5114110	-49110	Cranleigh
+S	Avenue -6	5114110	-49260	Cranleigh
+S	Avenue -7	5114110	-49410	Cranleigh
+S	Avenue -8	5114110	-49560	Cranleigh
+S	Avenue 0	5114110	-48360	Cranleigh
+S	Avenue 1	5114110	-48210	Cranleigh
+S	Avenue 2	5114110	-48060	Cranleigh
+S	Avenue 3	5114110	-47910	Cranleigh
+S	Avenue 4	5114110	-47760	Cranleigh
+S	Avenue 5	5114110	-47610	Cranleigh
+S	Avenue 6	5114110	-47460	Cranleigh
+S	Avenue 7	5114110	-47310	Cranleigh
+S	Avenue 8	5114110	-47160	Cranleigh
+S	Cross Road -1	5111903	-48343	Cranleigh
+S	Cross Road -2	5109569	-48344	Cranleigh
+S	Cross Road -3	5107287	-48343	Cranleigh
+S	Cross Road -4	5105019	-48347	Cranleigh
+S	Cross Road -5	5102692	-48342	Horsham
+S	Cross Road -6	5100401	-48347	Horsham
+S	Cross Road -7	5098073	-48340	Horsham
+S	Cross Road -8	5095745	-48340	Horsham
+S	Cross Road -9	5093515	-48343	Horsham
+S	Cross Road 0	5114196	-48347	Cranleigh
+S	Cross Road 1	5116467	-48341	Cranleigh
+S	Cross Road 2	5118789	-48343	Cranleigh
+S	Cross Road 3	5121065	-48343	Guildford
+S	Cross Road 4	5123344	-48347	Guildford
+S	Cross Road 5	5125682	-48345	Guildford
+S	Cross Road 6	5128005	-48344	Guildford
+S	Cross Road 7	5130249	-48347	Guildford
+S	Cross Road 8	5132595	-48339	Guildford
+S	Cross Road 9	5134872	-48342	Guildford
+S	Long Lane -1	5114186	-51902	Cranleigh
+S	Long Lane -2	5114180	-55504	Cranleigh
+S	Long Lane -3	5114199	-59102	Cranleigh
+S	Long Lane -4	5114197	-62702	Cranleigh
+S	Long Lane -5	5114155	-66304	Guildford
+S	Long Lane -6	5114201	-69902	Guildford
+S	Long Lane -7	5114200	-73504	Guildford
+S	Long Lane -8	5114212	-77103	Guildford
+S	Long Lane -9	5114166	-80704	Guildford
+S	Long Lane 0	5114178	-48303	Cranleigh
+S	Long Lane 1	5114178	-44703	Cranleigh
+S	Long Lane 2	5114176	-41105	Cranleigh
+S	Long Lane 3	5114179	-37503	Cranleigh
+S	Long Lane 4	5114186	-33902	Horsham
+S	Long Lane 5	5114162	-30303	Horsham
+S	Long Lane 6	5114155	-26705	Horsham
+S	Long Lane 7	5114165	-23103	Horsham
+S	Long Lane 8	5114194	-19503	Horsham
+S	Long Lane 9	5114183	-15902	Horsham
+S	Street -1	5113990	-48360	Cranleigh
+S	Street -2	5113870	-48360	Cranleigh
+S	Street -3	5113750	-48360	Cranleigh
+S	Street -4	5113630	-48360	Cranleigh
+S	Street -5	5113510	-48360	Cranleigh
+S	Street -6	5113390	-48360	Cranleigh
+S	Street -7	5113270	-48360	Cranleigh
+S	Street -8	5113150	-48360	Cranleigh
+S	Street 0	5114110	-48360	Cranleigh
+S	Street 1	5114230	-48360	Cranleigh
+S	Street 2	5114350	-48360	Cranleigh
+S	Street 3	5114470	-48360	Cranleigh
+S	Street 4	5114590	-48360	Cranleigh
+S	Street 5	5114710	-48360	Cranleigh
+S	Street 6	5114830	-48360	Cranleigh
+S	Street 7	5114950	-48360	Cranleigh
+S	Street 8	5115070	-48360	Cranleigh
+T	Guildford	5123610	-57360	
+T	Horsham	5106110	-32360	
+V	Cranleigh	5114110	-48360	
+a	On the wall	5113322	-48632	Cranleigh
+a	On the wall	5115362	-44577	Cranleigh
+a	On the wall	5117267	-51010	Cranleigh
+a	On the wall	5118204	-33920	Cranleigh
+h	Test Hospital (A&E)	5107408	-39875	Horsham
+h	Test Hospital (A&E)	5113394	-49131	Cranleigh
+h	Test Hospital (A&E)	5114520	-44958	Cranleigh
+h	Test Hospital (A&E)	5122589	-62684	Guildford
+o	Police	5108118	-55209	Cranleigh
+o	Police	5113092	-57980	Cranleigh
+o	Police	5114129	-49084	Cranleigh
+o	Police	5115972	-52662	Cranleigh
+p	Test Chemist	5109494	-49935	Cranleigh
+p	Test Chemist	5112492	-47578	Cranleigh
+p	Test Chemist	5114466	-47853	Cranleigh
+p	Test Chemist	5122470	-50923	Guildford
+s	Test Shop	5112456	-47689	Cranleigh
+s	Test Shop	5114098	-48775	Cranleigh
+s	Test Shop	5115578	-48312	Cranleigh
+s	Test Shop	5116707	-34921	Cranleigh
+w		5107508	-49890	Cranleigh
+w		5112038	-51331	Cranleigh
+w		5113793	-49108	Cranleigh
+w		5114600	-56559	Cranleigh

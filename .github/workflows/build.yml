@@ -1,7 +1,7 @@
 name: Build and test
 on:
   push:
-    branches: [main]
+    branches: [main, map-test]
   pull_request:
   workflow_dispatch:
 permissions:

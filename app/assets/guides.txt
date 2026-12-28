@@ -6,7 +6,7 @@
 + If taps still run, fill the bath, pots and bottles now. Pumps can stop hours after the power does.
 + Put your phone in airplane mode and battery saver. Turn it on for signal for two minutes each hour.
 + Tell one person where you are and what you plan to do. A text gets through when a call will not.
-! Emergency number across Europe is 112. It can work through any network your phone can reach, even without your own signal.
+! Emergency number across Europe, including the UK, is 112. In the UK, 999 works too. It can work through any network your phone can reach, even without your own signal.
 > hurt
 > water-find
 > outage
@@ -42,6 +42,7 @@ $ battery
 @ twoweeks | Start here | Up to two weeks | fortnight longer
 = Your limits are now water, sanitation, medicines and people getting along.
 - Find a second water source that you can walk to.
+- Mark water, helpers and safe routes as saved places on the map.
 - Bury waste or bag it. Keep it well away from water.
 - Reuse washing water to flush or to clean floors.
 - Cook once a day with others to save fuel.
@@ -79,6 +80,31 @@ $ battery
 > verify
 > radio
 > power
+
+@ cranleigh | Systems down | In Cranleigh and the UK | surrey england britain numbers 999 105 111 uk local guildford
+= Who to call, where to go and what to listen to around Cranleigh.
+# If phones work
+- 999 or 112: danger to life.
+- 105: power cuts. It is free and connects you to the local network operator.
+- 0800 111 999: smell of gas.
+- 111: medical help that is urgent but not an emergency.
+- 101: police, when it is not an emergency.
+# Radio
+- BBC Radio Surrey: 104.6 FM.
+- BBC Radio 4: 92 to 95 FM, and 103 to 105 FM.
+- BBC long wave (198) closed in June 2026, so ignore older advice that mentions it.
+# Medical
+- Nearest A&E: Royal Surrey County Hospital, Guildford, about 13 km north-west.
+- Cranleigh Village Hospital, 6 High Street, has clinics but no A&E.
+# Getting out
+- Cranleigh has no railway station. The nearest is Shalford, about 11 km by road.
+- The A281 runs west of the village: north to Guildford, south to Horsham.
+- The Downs Link is a flat path on an old railway line. It avoids the main roads, north towards Guildford and south towards the coast.
+# Floods
+- Cranleigh Waters and the brooks in the village flood fast. Avoid the lanes at Elmbridge and towards Bramley after heavy rain.
+? GOV.UK Prepare, NHS, Environment Agency flood areas
+$ map
+$ find
 
 @ verify | Systems down | Is this message real? | fake deepfake scam voice trust ai rumour
 = Voices, video, texts and websites can all be faked. Check through a second route before you act.
@@ -580,7 +606,7 @@ $ rations
 - Talk to someone each day. Ask others how they slept.
 - Cut back on alcohol. It makes sleep, cold and judgement worse.
 - After something terrible, stay with the person, keep them warm, listen, and do not push them to talk.
-! If you or someone else feels unable to go on, do not stay alone with it. Tell someone near you now, and stay together. In Spain, call 024 if phones work.
+! If you or someone else feels unable to go on, do not stay alone with it. Tell someone near you now, and stay together. If phones work, call Samaritans on 116 123 in the UK, or 024 in Spain.
 
 @ radio | Contact | Radio: where to listen and call | frequency walkie fm pmr cb shortwave
 = A battery or car radio is your best source of news when the internet is gone.
@@ -623,6 +649,7 @@ $ morse
 + If you must move, follow one line: a path, wall, fence or power line. Mark each turn.
 - Do not follow a stream down steep ground. It can lead to cliffs.
 - In fog or dark, stop and wait.
+$ map
 $ position
 $ compass
 > direction

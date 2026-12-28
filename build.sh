@@ -19,12 +19,12 @@ echo "World End $VERSION_NAME ($VERSION_CODE), using $JAR"
 
 OUT=build; rm -rf "$OUT"; mkdir -p "$OUT/test" "$OUT/classes" "$OUT/dex"
 
-javac -nowarn -encoding UTF-8 -d "$OUT/test" app/src/org/worldend/app/{Calc,Guides,Tools}.java app/test/Tests.java
-java -cp "$OUT/test" org.worldend.app.Tests app/assets/guides.txt
+javac -nowarn -encoding UTF-8 -d "$OUT/test" app/src/org/worldend/app/{Calc,Guides,MapData,Tools}.java app/test/Tests.java
+java -cp "$OUT/test" org.worldend.app.Tests app/assets
 
 javac -nowarn -Xlint:-options -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -d "$OUT/classes" app/src/org/worldend/app/*.java
 
-aapt package -f -M app/AndroidManifest.xml -S app/res -A app/assets -I "$JAR" -F "$OUT/raw.apk" \
+aapt package -f -0 bin -M app/AndroidManifest.xml -S app/res -A app/assets -I "$JAR" -F "$OUT/raw.apk" \
   --min-sdk-version 23 --target-sdk-version 35 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"
 
 if command -v d8 >/dev/null; then
